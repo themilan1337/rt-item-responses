@@ -1,0 +1,21 @@
+{
+ "k": 8,
+ "n_rows": 96,
+ "ctx": 2048,
+ "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6",
+ "tables": {
+  "borges_brazil_residency_2024_cbt": {
+   "max_abs_diff_vs_true": 0.0,
+   "max_abs_diff_vs_permuted": 0.0
+  },
+  "credentialform_lnirt": {
+   "max_abs_diff_vs_true": 0.0,
+   "max_abs_diff_vs_permuted": 0.0
+  },
+  "condon_2025_caq": {
+   "max_abs_diff_vs_true": 0.0,
+   "max_abs_diff_vs_permuted": 0.0
+  }
+ },
+ "max_abs_diff": 0.0
+}

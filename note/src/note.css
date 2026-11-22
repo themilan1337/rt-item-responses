@@ -1,0 +1,82 @@
+/* Research note for print. Compile: npm run css  (writes css/note.css, committed).
+   Tokens match site/src/index.css (light theme): neutral colour (hue only where it carries data) and no borders. */
+@import "tailwindcss";
+@import "./fonts.css";
+/* KaTeX's stylesheet with woff2 fonts in fonts/katex/; formulas are typeset into note.html by npm run math. */
+@import "./katex.css";
+
+@source "../note.html";
+@source "../note.src.html";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  /* Plus Jakarta Sans has no Cyrillic: Inter sets any Cyrillic letter in a heading. */
+  --font-heading: "Plus Jakarta Sans Variable", "Inter Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: #171717;
+  --color-ink-2: #525252;
+  --color-ink-3: #6b6b6b;
+  --color-band: #f5f5f5;
+  --color-zebra: #f7f7f7;
+  --color-highlight: #f6ecc3;
+  --color-note: #f5f5f5;
+  /* Chart palette (the figure is made by chart-theme with the same values). */
+  --color-series-1: #262626;
+  --color-series-2: #934a8b;
+  --color-series-3: #5f7d32;
+}
+
+/* Paper. A4 by default; note.html?paper=letter switches to US Letter through a named page. */
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm 18mm;
+  @top-left { content: "Relational Transformer on item-response tables"; font: 400 7.5pt "Inter Variable", sans-serif; color: #6b6b6b; }
+  @top-right { content: "Experiment"; font: 400 7.5pt "Inter Variable", sans-serif; color: #6b6b6b; }
+  @bottom-right { content: counter(page) " of " counter(pages); font: 400 7.5pt "Inter Variable", sans-serif; color: #6b6b6b; }
+  @bottom-left { content: "Milan Gorislavets and Kamilya Mukh"; font: 400 7.5pt "Inter Variable", sans-serif; color: #6b6b6b; }
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+@page letter { size: Letter; }
+html.letter body { page: letter; }
+
+@layer base {
+  html {
+    font-size: 10pt;
+    color: var(--color-ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-feature-settings: "kern", "liga", "calt";
+  }
+  body { font-family: var(--font-sans); background: #fff; }
+  /* Plus Jakarta Sans has a narrow space; with tight tracking the words would run together. */
+  h1, h2 { font-family: var(--font-heading); word-spacing: 0.08em; }
+  a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.5pt; text-underline-offset: 0.15em; }
+}
+
+@layer components {
+  /* Two-column grid: a label column for headings and numbers, a text column for prose.
+     The text column is about 80 characters of Inter at 9.5 pt. */
+  .sheet { display: grid; grid-template-columns: 34mm minmax(0, 1fr); column-gap: 7mm; }
+  .body p { font-size: 9.5pt; line-height: 1.6; text-wrap: pretty; }
+  .body p + p { margin-top: 0.6em; }
+  .fn { font-size: 0.7em; font-weight: 600; vertical-align: super; line-height: 0; color: var(--color-ink-2); margin-left: 0.5pt; text-decoration: none; }
+  .nums { font-variant-numeric: tabular-nums lining-nums; }
+  /* Each section stays whole, so a heading in the label column never sits alone at a page foot.
+     (break-after: avoid on a grid item pushed the whole body to page 2 in Chrome 158.) */
+  section, figure, table { break-inside: avoid; }
+}
+
+/* KaTeX: outside any layer, because KaTeX's own rules are unlayered and would win over layered ones. */
+.math { white-space: nowrap; }
+.math .katex { font-size: 1.08em; }
+.math-display { margin: 2.2mm 0; }
+.math-display .katex-display { margin: 0; }
+
+/* On screen the note shows as sheets of paper, so the HTML can be checked before printing. */
+@media screen {
+  html { background: #ececec; font-size: 11pt; }
+  body { max-width: 210mm; margin: 12mm auto; padding: 20mm 18mm; box-shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 16px 40px -16px rgb(0 0 0 / 0.15); }
+}

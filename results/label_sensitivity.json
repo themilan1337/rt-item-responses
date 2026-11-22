@@ -1,0 +1,29 @@
+{
+ "k": 8,
+ "n_rows": 96,
+ "ctx": 2048,
+ "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6",
+ "tables": {
+  "borges_brazil_residency_2024_cbt": {
+   "share_1": 0.5729166666666666,
+   "auc_placeholder": 0.6039911308203991,
+   "auc_flipped": 0.37915742793791574,
+   "mean_placeholder": 0.5465145104166668,
+   "mean_flipped": 0.5322416041666665
+  },
+  "credentialform_lnirt": {
+   "share_1": 0.6041666666666666,
+   "auc_placeholder": 0.6016333938294011,
+   "auc_flipped": 0.3688747731397459,
+   "mean_placeholder": 0.5573692812500001,
+   "mean_flipped": 0.4907216354166666
+  },
+  "condon_2025_caq": {
+   "share_1": 0.20833333333333334,
+   "auc_placeholder": 0.8605263157894737,
+   "auc_flipped": 0.15197368421052632,
+   "mean_placeholder": 0.46237784374999996,
+   "mean_flipped": 0.552828125
+  }
+ }
+}

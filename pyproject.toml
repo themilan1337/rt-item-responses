@@ -1,0 +1,26 @@
+[project]
+name = "rt-item-responses"
+version = "0.1.0"
+description = "Relational Transformer (RT-J) on Item Response Warehouse tables: held-out response prediction"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "relational-transformer",
+  "relbench>=3",
+  "duckdb",
+  "pandas",
+  "pyarrow",
+  "numpy",
+  "scikit-learn",
+  "httpx",
+  "matplotlib",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

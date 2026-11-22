@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relational Transformer on item-response tables</title>
+  <link rel="stylesheet" href="css/note.css">
+  <script>
+    // note.html?paper=letter prints on US Letter; the default is A4.
+    if (/[?&]paper=letter/.test(location.search)) document.documentElement.classList.add('letter');
+  </script>
+</head>
+<body>
+  <!-- Source of note.html. Every placeholder in double braces is filled from results/summary.json by scripts/build_note.py;
+       no number below is typed by hand. Edit this file, never note.html. -->
+  <header class="relative">
+    <div aria-hidden="true" class="absolute inset-y-0 left-0 w-[34mm] rounded-l-[3mm] bg-band"></div>
+    <div class="sheet relative pt-[5mm] pb-[3mm]">
+      <p class="pt-[2.2mm] pr-[4mm] text-right text-[8.5pt] font-medium text-ink-3">Experiment</p>
+      <div>
+        <h1 class="text-[20pt] leading-[1.05] font-bold tracking-[-0.03em]">Relational Transformer on item-response tables</h1>
+        <p class="mt-[2.5mm] max-w-[128mm] text-[10pt] leading-[1.42] text-ink-2"><mark class="bg-highlight px-[0.5pt] text-ink">With each person&#x27;s full history, RT-J&#x27;s AUC is lower than the 2PL model&#x27;s on all three tables, by 0.128 to 0.219.</mark> RT-J ran zero-shot with a context of 2,048 cells on a CPU, a quarter of the paper&#x27;s default context of 8,192 cells; held-out responses were never in its input.</p>
+      </div>
+    </div>
+    <dl class="relative pb-[4mm] text-[8.5pt]">
+      <div class="sheet py-[0.45mm]"><dt class="pr-[4mm] text-right text-ink-3">Prepared by</dt><dd>Milan Gorislavets and Kamilya Mukh</dd></div>
+      <div class="sheet py-[0.45mm]"><dt class="pr-[4mm] text-right text-ink-3">Date</dt><dd>23 November 2026</dd></div>
+      <div class="sheet py-[0.45mm]"><dt class="pr-[4mm] text-right text-ink-3">Data</dt><dd>Three tables from the Item Response Warehouse<a class="fn" href="#n1">1</a></dd></div>
+      <div class="sheet py-[0.45mm]"><dt class="pr-[4mm] text-right text-ink-3">Model</dt><dd>RT-J, zero-shot, checkpoint <span class="font-mono text-[7.5pt]">stanford-star/rt-j</span> at <span class="font-mono text-[7.5pt]">4ee4c58</span>, context 2,048 cells, CPU<a class="fn" href="#n2">2</a></dd></div>
+      <div class="sheet py-[0.45mm]"><dt class="pr-[4mm] text-right text-ink-3">Code</dt><dd><a href="https://github.com/themilan1337/rt-item-responses">github.com/themilan1337/rt-item-responses</a>; run <span class="font-mono text-[7.5pt]">scripts/run_all.sh</span></dd></div>
+    </dl>
+  </header>
+
+  <main class="body mt-[4mm] space-y-[3mm]">
+    <section class="sheet">
+      <h2 class="pt-[0.4mm] pr-[4mm] text-right text-[10pt] font-bold tracking-[-0.01em]">The question</h2>
+      <div>
+        <p class="text-ink-2">Can RT-J predict a person's held-out responses to test items, compared with simple baselines, and how does its accuracy change with the number of responses observed for that person?</p>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <h2 class="pt-[0.4mm] pr-[4mm] text-right text-[10pt] font-bold tracking-[-0.01em]">Setup</h2>
+      <div>
+        <p>70% of persons are calibration persons; for each other person 20 responses are held out and <span class="math" data-tex="k"><!--k--><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span><!--/k--></span> of the rest are shown, the same held-out pairs at every <span class="math" data-tex="k"><!--k--><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span><!--/k--></span>. All methods are scored on the same 480 held-out responses per table (4 from each of 120 persons). Baselines: global rate, item and person means and their logit combination, and 1PL and 2PL IRT by MAP<a class="fn" href="#n3">3</a>. Intervals: 95% bootstrap over persons, paired across methods<a class="fn" href="#n4">4</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <table class="nums w-full text-[7.5pt] leading-[1.35] [&_td]:whitespace-nowrap">
+        <caption class="mb-[1.5mm] text-left text-[8.5pt] leading-[1.4] text-ink-2"><span class="font-semibold text-ink">Table 1.</span> Full history (100, 160, 61 observed responses), 480 held-out responses per table. AUC and accuracy: higher is better; log loss: lower is better. Brackets: 95% bootstrap intervals. The global rate has AUC 0.500; its accuracy is the majority share (57.1%, 66.7%, 82.1%).</caption>
+        <thead>
+          <tr class="text-ink-3">
+            <th class="py-[0.8mm] pr-[3mm] pl-[2mm] text-left font-medium">Table</th>
+            <th class="py-[0.8mm] pr-[3mm] text-left font-medium">Method</th>
+            <th class="py-[0.8mm] text-right font-medium">AUC</th>
+            <th class="py-[0.8mm] text-right font-medium">Log loss</th>
+            <th class="py-[0.8mm] pr-[2mm] text-right font-medium">Accuracy</th>
+          </tr>
+        </thead>
+        <tbody><tr class="font-semibold"><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"><span class="font-semibold">Residency exam</span></td><td class="py-[0.3mm] pr-[3mm]">RT-J</td><td class="py-[0.3mm] text-right">0.642 <span class="text-ink-3">[0.593, 0.686]</span></td><td class="py-[0.3mm] text-right">0.659 <span class="text-ink-3">[0.646, 0.671]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">62.1% <span class="text-ink-3">[57.7%, 66.7%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"><span class="text-ink-3">3,223 persons, 120 items</span></td><td class="py-[0.3mm] pr-[3mm]">2PL</td><td class="py-[0.3mm] text-right">0.770 <span class="text-ink-3">[0.728, 0.808]</span></td><td class="py-[0.3mm] text-right">0.562 <span class="text-ink-3">[0.523, 0.605]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">70.0% <span class="text-ink-3">[66.0%, 74.0%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"><span class="text-ink-3">56.7% of responses 1</span></td><td class="py-[0.3mm] pr-[3mm]">1PL</td><td class="py-[0.3mm] text-right">0.767 <span class="text-ink-3">[0.725, 0.805]</span></td><td class="py-[0.3mm] text-right">0.567 <span class="text-ink-3">[0.528, 0.610]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">69.2% <span class="text-ink-3">[65.2%, 72.9%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"></td><td class="py-[0.3mm] pr-[3mm]">Item and person means</td><td class="py-[0.3mm] text-right">0.768 <span class="text-ink-3">[0.727, 0.807]</span></td><td class="py-[0.3mm] text-right">0.567 <span class="text-ink-3">[0.529, 0.607]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">69.2% <span class="text-ink-3">[65.2%, 73.1%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"></td><td class="py-[0.3mm] pr-[3mm]">Item mean</td><td class="py-[0.3mm] text-right">0.741 <span class="text-ink-3">[0.698, 0.784]</span></td><td class="py-[0.3mm] text-right">0.587 <span class="text-ink-3">[0.549, 0.627]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">68.3% <span class="text-ink-3">[64.2%, 72.3%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"></td><td class="py-[0.3mm] pr-[3mm]">Person mean</td><td class="py-[0.3mm] text-right">0.603 <span class="text-ink-3">[0.549, 0.656]</span></td><td class="py-[0.3mm] text-right">0.667 <span class="text-ink-3">[0.644, 0.690]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">60.8% <span class="text-ink-3">[56.0%, 65.4%]</span></td></tr></tbody>
+          <tbody class="bg-zebra"><tr class="font-semibold"><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"><span class="font-semibold">Credentialing exam</span></td><td class="py-[0.3mm] pr-[3mm]">RT-J</td><td class="py-[0.3mm] text-right">0.556 <span class="text-ink-3">[0.499, 0.610]</span></td><td class="py-[0.3mm] text-right">0.655 <span class="text-ink-3">[0.642, 0.668]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">66.7% <span class="text-ink-3">[61.9%, 71.2%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"><span class="text-ink-3">1,636 persons, 200 items</span></td><td class="py-[0.3mm] pr-[3mm]">2PL</td><td class="py-[0.3mm] text-right">0.737 <span class="text-ink-3">[0.687, 0.787]</span></td><td class="py-[0.3mm] text-right">0.554 <span class="text-ink-3">[0.503, 0.600]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">73.3% <span class="text-ink-3">[69.2%, 77.3%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"><span class="text-ink-3">72.3% of responses 1</span></td><td class="py-[0.3mm] pr-[3mm]">1PL</td><td class="py-[0.3mm] text-right">0.724 <span class="text-ink-3">[0.672, 0.775]</span></td><td class="py-[0.3mm] text-right">0.563 <span class="text-ink-3">[0.513, 0.611]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">72.1% <span class="text-ink-3">[67.9%, 76.0%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"></td><td class="py-[0.3mm] pr-[3mm]">Item and person means</td><td class="py-[0.3mm] text-right">0.726 <span class="text-ink-3">[0.674, 0.776]</span></td><td class="py-[0.3mm] text-right">0.561 <span class="text-ink-3">[0.512, 0.608]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">72.7% <span class="text-ink-3">[68.5%, 76.7%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"></td><td class="py-[0.3mm] pr-[3mm]">Item mean</td><td class="py-[0.3mm] text-right">0.690 <span class="text-ink-3">[0.641, 0.738]</span></td><td class="py-[0.3mm] text-right">0.589 <span class="text-ink-3">[0.540, 0.639]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">69.8% <span class="text-ink-3">[65.0%, 74.4%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"></td><td class="py-[0.3mm] pr-[3mm]">Person mean</td><td class="py-[0.3mm] text-right">0.624 <span class="text-ink-3">[0.562, 0.679]</span></td><td class="py-[0.3mm] text-right">0.619 <span class="text-ink-3">[0.576, 0.662]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">67.5% <span class="text-ink-3">[62.9%, 72.1%]</span></td></tr></tbody>
+          <tbody><tr class="font-semibold"><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"><span class="font-semibold">Creative achievement</span></td><td class="py-[0.3mm] pr-[3mm]">RT-J</td><td class="py-[0.3mm] text-right">0.677 <span class="text-ink-3">[0.614, 0.737]</span></td><td class="py-[0.3mm] text-right">0.638 <span class="text-ink-3">[0.632, 0.643]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">83.5% <span class="text-ink-3">[80.2%, 86.9%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"><span class="text-ink-3">5,650 persons, 81 items</span></td><td class="py-[0.3mm] pr-[3mm]">2PL</td><td class="py-[0.3mm] text-right">0.896 <span class="text-ink-3">[0.864, 0.927]</span></td><td class="py-[0.3mm] text-right">0.297 <span class="text-ink-3">[0.242, 0.352]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">85.6% <span class="text-ink-3">[82.3%, 89.0%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"><span class="text-ink-3">14.7% of responses 1</span></td><td class="py-[0.3mm] pr-[3mm]">1PL</td><td class="py-[0.3mm] text-right">0.882 <span class="text-ink-3">[0.847, 0.915]</span></td><td class="py-[0.3mm] text-right">0.315 <span class="text-ink-3">[0.259, 0.370]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">84.4% <span class="text-ink-3">[80.8%, 87.9%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"></td><td class="py-[0.3mm] pr-[3mm]">Item and person means</td><td class="py-[0.3mm] text-right">0.880 <span class="text-ink-3">[0.845, 0.914]</span></td><td class="py-[0.3mm] text-right">0.316 <span class="text-ink-3">[0.262, 0.370]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">84.6% <span class="text-ink-3">[81.0%, 88.1%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"></td><td class="py-[0.3mm] pr-[3mm]">Item mean</td><td class="py-[0.3mm] text-right">0.883 <span class="text-ink-3">[0.849, 0.916]</span></td><td class="py-[0.3mm] text-right">0.312 <span class="text-ink-3">[0.258, 0.366]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">85.8% <span class="text-ink-3">[82.5%, 89.2%]</span></td></tr><tr><td class="py-[0.3mm] pr-[3mm] pl-[2mm] align-top"></td><td class="py-[0.3mm] pr-[3mm]">Person mean</td><td class="py-[0.3mm] text-right">0.489 <span class="text-ink-3">[0.420, 0.557]</span></td><td class="py-[0.3mm] text-right">0.485 <span class="text-ink-3">[0.425, 0.545]</span></td><td class="py-[0.3mm] text-right pr-[2mm]">82.1% <span class="text-ink-3">[78.5%, 85.6%]</span></td></tr></tbody>
+      </table>
+      <p class="mt-[2mm] text-[8.5pt] leading-[1.4] text-ink-2">RT-J&#x27;s probabilities vary little (standard deviation 0.022 to 0.059, against 0.191 to 0.243 for the 2PL); on creative achievement they average 0.462 while 17.9% of the held-out responses are 1.</p>
+    </section>
+
+    <figure style="break-before: page">
+      <img src="figures/history_auc_light.svg" alt="Top row: AUC against observed responses per person for seven methods on three tables. Bottom row: RT-J minus 2PL in AUC with paired intervals." class="w-full">
+      <figcaption class="mt-[1.5mm] text-[8.5pt] leading-[1.4] text-ink-2"><span class="font-semibold text-ink">Figure 1.</span> Top: AUC on the same 480 held-out responses per table by observed responses per person, <span class="math" data-tex="k"><!--k--><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span><!--/k--></span>; bands are 95% bootstrap intervals. Bottom: RT-J minus 2PL; above zero, RT-J is better. From no history to the full history, RT-J&#x27;s own AUC does not change clearly on residency exam (0.634 to 0.642); it falls on credentialing exam (0.626 to 0.556) and creative achievement (0.793 to 0.677) (paired 95% intervals of the change).</figcaption>
+    </figure>
+
+    <section class="sheet">
+      <h2 class="pt-[0.4mm] pr-[4mm] text-right text-[10pt] font-bold tracking-[-0.01em]">How held-out responses are hidden</h2>
+      <div>
+        <p>RT-J<a class="fn" href="#n2">2</a>, a pretrained Relational Transformer<a class="fn" href="#n5">5</a>, gets three tables: persons and items (keys only) and responses (person, item, synthetic time). Response values sit only in the task's training table; test rows carry a fixed placeholder label. Tests check that no held-out pair or response value reaches any folder; a method handed the held-out labels scores AUC above 0.99, so the checks can fail. On 96 rows per table at <span class="math" data-tex="k = 8"><!--k--><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">k = 8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span><!--/k--></span>, RT-J gives identical predictions with placeholder, true or permuted test labels; with every training label flipped its AUC falls (0.604 to 0.379, 0.602 to 0.369, 0.861 to 0.152), so it reads the labelled history.</p>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <h2 class="pt-[0.4mm] pr-[4mm] text-right text-[10pt] font-bold tracking-[-0.01em]">What this does not show</h2>
+      <div>
+        <p>Context 2,048 cells on a CPU, a quarter of the paper's default context of 8,192 cells, with plain attention in fp32 (bf16 weights moved probabilities by at most 0.0014 on 32 rows); the original GPU path was not run. RT-J's full-history AUC at 1,024 / 2,048 / 4,096 cells: residency exam 0.650 / 0.642 / 0.625; credentialing exam 0.565 / 0.556 / 0.553; creative achievement 0.696 / 0.677 / 0.717. With the sampler's preference for the latest rows off: residency exam 0.662 against 0.642. RT-J ran on one split seed and a synthetic time order, and sees a sample of the training responses where the baselines see all.</p>
+      </div>
+    </section>
+
+
+    <section class="pt-[1mm]">
+      <ol class="nums columns-2 gap-x-[7mm] text-[6.8pt] leading-[1.38] text-ink-2 [&_li]:mb-[0.6mm] [&_li]:break-inside-avoid">
+        <li id="n1" class="grid grid-cols-[4mm_1fr]"><span class="text-ink-3">1.</span><span>Domingue, B. W., et al. (2025). An introduction to the Item Response Warehouse (IRW). <i>Behavior Research Methods</i>. <a href="https://doi.org/10.3758/s13428-025-02796-y">doi:10.3758/s13428-025-02796-y</a>. Tables: residency exam (CC0 1.0, <a href="https://doi.org/10.7910/DVN/YJP1ZM">doi:10.7910/DVN/YJP1ZM</a>); credentialing exam (GPL-3.0, <a href="https://cran.r-project.org/web/packages/LNIRT/index.html">LNIRT on CRAN</a>); creative achievement (CC0 1.0, <a href="https://doi.org/10.7910/DVN/2IBBMG">doi:10.7910/DVN/2IBBMG</a>).</span></li>
+        <li id="n2" class="grid grid-cols-[4mm_1fr]"><span class="text-ink-3">2.</span><span>Ranjan, R., et al. (2026). RT-J: large-scale pretraining of relational transformers for context-efficient predictions. <a href="https://arxiv.org/abs/2610.17867">arXiv:2610.17867</a>. Code <a href="https://github.com/stanford-star/relational-transformer">github.com/stanford-star/relational-transformer</a> 1.11.0, weights <a href="https://huggingface.co/stanford-star/rt-j">huggingface.co/stanford-star/rt-j</a>.</span></li>
+        <li id="n3" class="grid grid-cols-[4mm_1fr]"><span class="text-ink-3">3.</span><span>Rasch, G. (1960). <i>Probabilistic models for some intelligence and attainment tests</i>. Birnbaum, A. (1968), in Lord and Novick, <i>Statistical theories of mental test scores</i>.</span></li>
+        <li id="n4" class="grid grid-cols-[4mm_1fr]"><span class="text-ink-3">4.</span><span>Efron, B., and Tibshirani, R. J. (1993). <i>An introduction to the bootstrap</i>. <a href="https://doi.org/10.1201/9780429246593">doi:10.1201/9780429246593</a></span></li>
+        <li id="n5" class="grid grid-cols-[4mm_1fr]"><span class="text-ink-3">5.</span><span>Ranjan, R., et al. (2026). Relational Transformer: toward zero-shot foundation models for relational data. ICLR 2026. <a href="https://doi.org/10.48550/arxiv.2510.06377">doi:10.48550/arxiv.2510.06377</a></span></li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,8295 @@
+{
+ "meta": {
+  "date": "2026-11-23",
+  "rt_revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6",
+  "context": 2048,
+  "n_boot": 2000,
+  "rows_per_table": 480,
+  "persons_in_subset": 120,
+  "cells_ran": 27,
+  "cells_total": 27,
+  "missing": [],
+  "rt_rows_scored": 12960,
+  "rt_seconds_per_row": 0.88,
+  "rt_eval_hours": 3.18,
+  "pseudo_time": "synthetic: random order inside 1 to 9 Jan 2000"
+ },
+ "split": {
+  "calibration_share": 0.7,
+  "held_out_per_person": 20,
+  "rt_persons": 120,
+  "rt_rows_per_person": 4,
+  "seed": 0,
+  "baseline_seeds": 5
+ },
+ "tables": [
+  {
+   "id": "borges_brazil_residency_2024_cbt",
+   "short": "borges",
+   "name": "Residency exam",
+   "persons": 3223,
+   "items": 120,
+   "responses": 386760,
+   "share_1": 0.5674,
+   "pool": 100,
+   "rungs": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    100
+   ],
+   "licence": "CC0 1.0",
+   "source_label": "doi:10.7910/DVN/YJP1ZM",
+   "source_url": "https://doi.org/10.7910/DVN/YJP1ZM",
+   "calibration_persons": 2256,
+   "evaluation_persons": 967,
+   "held_out_rows": 19340,
+   "test_share_1": 0.5708
+  },
+  {
+   "id": "credentialform_lnirt",
+   "short": "credentialform",
+   "name": "Credentialing exam",
+   "persons": 1636,
+   "items": 200,
+   "responses": 294480,
+   "share_1": 0.7227,
+   "pool": 160,
+   "rungs": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    160
+   ],
+   "licence": "GPL-3.0",
+   "source_label": "LNIRT on CRAN",
+   "source_url": "https://cran.r-project.org/web/packages/LNIRT/index.html",
+   "calibration_persons": 1145,
+   "evaluation_persons": 491,
+   "held_out_rows": 9820,
+   "test_share_1": 0.6667
+  },
+  {
+   "id": "condon_2025_caq",
+   "short": "condon",
+   "name": "Creative achievement",
+   "persons": 5650,
+   "items": 81,
+   "responses": 457650,
+   "share_1": 0.1471,
+   "pool": 61,
+   "rungs": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    61
+   ],
+   "licence": "CC0 1.0",
+   "source_label": "doi:10.7910/DVN/2IBBMG",
+   "source_url": "https://doi.org/10.7910/DVN/2IBBMG",
+   "calibration_persons": 3955,
+   "evaluation_persons": 1695,
+   "held_out_rows": 33900,
+   "test_share_1": 0.1792
+  }
+ ],
+ "methods": [
+  {
+   "id": "rt",
+   "label": "RT-J"
+  },
+  {
+   "id": "2pl",
+   "label": "2PL"
+  },
+  {
+   "id": "1pl",
+   "label": "1PL"
+  },
+  {
+   "id": "item_person",
+   "label": "Item and person means"
+  },
+  {
+   "id": "item",
+   "label": "Item mean"
+  },
+  {
+   "id": "person",
+   "label": "Person mean"
+  },
+  {
+   "id": "global",
+   "label": "Global rate"
+  }
+ ],
+ "metrics": [
+  {
+   "id": "auc",
+   "label": "AUC",
+   "higher_is_better": true
+  },
+  {
+   "id": "logloss",
+   "label": "Log loss",
+   "higher_is_better": false
+  },
+  {
+   "id": "accuracy",
+   "label": "Accuracy",
+   "higher_is_better": true
+  }
+ ],
+ "headline": [
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "label": "RT-J",
+   "auc": {
+    "value": 0.6421054496492098,
+    "lo": 0.5933407259433433,
+    "hi": 0.6856533523493615
+   },
+   "logloss": {
+    "value": 0.6585555191164602,
+    "lo": 0.6456510546098403,
+    "hi": 0.6713096255154548
+   },
+   "accuracy": {
+    "value": 0.6208333333333333,
+    "lo": 0.5770833333333333,
+    "hi": 0.6666666666666666
+   }
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "label": "2PL",
+   "auc": {
+    "value": 0.7697540925519099,
+    "lo": 0.7277476835664336,
+    "hi": 0.8078305088184572
+   },
+   "logloss": {
+    "value": 0.5621589814655629,
+    "lo": 0.522765307264861,
+    "hi": 0.6049854758442412
+   },
+   "accuracy": {
+    "value": 0.7,
+    "lo": 0.6604166666666667,
+    "hi": 0.7395833333333334
+   }
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "label": "1PL",
+   "auc": {
+    "value": 0.7670965913117426,
+    "lo": 0.7254423092427842,
+    "hi": 0.8048980262174512
+   },
+   "logloss": {
+    "value": 0.5673493630230532,
+    "lo": 0.5278425830277763,
+    "hi": 0.6100795093817908
+   },
+   "accuracy": {
+    "value": 0.6916666666666667,
+    "lo": 0.6520833333333333,
+    "hi": 0.7291666666666666
+   }
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "label": "Item and person means",
+   "auc": {
+    "value": 0.7683101835447523,
+    "lo": 0.7269387457000211,
+    "hi": 0.8065098711736177
+   },
+   "logloss": {
+    "value": 0.5666303963064138,
+    "lo": 0.5292228973537199,
+    "hi": 0.606508635901049
+   },
+   "accuracy": {
+    "value": 0.6916666666666667,
+    "lo": 0.6520833333333333,
+    "hi": 0.73125
+   }
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "label": "Item mean",
+   "auc": {
+    "value": 0.7413542626319892,
+    "lo": 0.6978543700794559,
+    "hi": 0.7841945252144918
+   },
+   "logloss": {
+    "value": 0.5870979543215628,
+    "lo": 0.5492254415660908,
+    "hi": 0.6272100177642472
+   },
+   "accuracy": {
+    "value": 0.6833333333333333,
+    "lo": 0.6416666666666667,
+    "hi": 0.7229166666666667
+   }
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "label": "Person mean",
+   "auc": {
+    "value": 0.6025795478704556,
+    "lo": 0.5490916247936752,
+    "hi": 0.6564935579225558
+   },
+   "logloss": {
+    "value": 0.6671781467519142,
+    "lo": 0.6444636465996997,
+    "hi": 0.6901382460754162
+   },
+   "accuracy": {
+    "value": 0.6083333333333333,
+    "lo": 0.5604166666666667,
+    "hi": 0.6541666666666667
+   }
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "label": "Global rate",
+   "auc": {
+    "value": 0.5,
+    "lo": 0.5,
+    "hi": 0.5
+   },
+   "logloss": {
+    "value": 0.6831063619421247,
+    "lo": 0.6712847562302711,
+    "hi": 0.696053834864631
+   },
+   "accuracy": {
+    "value": 0.5708333333333333,
+    "lo": 0.5229166666666667,
+    "hi": 0.6145833333333334
+   }
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "label": "RT-J",
+   "auc": {
+    "value": 0.55625,
+    "lo": 0.4986727964550783,
+    "hi": 0.6100516911573309
+   },
+   "logloss": {
+    "value": 0.6546238463288595,
+    "lo": 0.6420869269560636,
+    "hi": 0.667867706432088
+   },
+   "accuracy": {
+    "value": 0.6666666666666666,
+    "lo": 0.61875,
+    "hi": 0.7125
+   }
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "label": "2PL",
+   "auc": {
+    "value": 0.73705078125,
+    "lo": 0.6866651898589687,
+    "hi": 0.7866807267749377
+   },
+   "logloss": {
+    "value": 0.5535293198222211,
+    "lo": 0.5030088487425959,
+    "hi": 0.600025035498446
+   },
+   "accuracy": {
+    "value": 0.7333333333333333,
+    "lo": 0.6916666666666667,
+    "hi": 0.7729166666666667
+   }
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "label": "1PL",
+   "auc": {
+    "value": 0.72419921875,
+    "lo": 0.6717692894584826,
+    "hi": 0.7745615116651025
+   },
+   "logloss": {
+    "value": 0.5629143994380977,
+    "lo": 0.5130949948367008,
+    "hi": 0.6113922299904985
+   },
+   "accuracy": {
+    "value": 0.7208333333333333,
+    "lo": 0.6791145833333334,
+    "hi": 0.7604166666666666
+   }
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "label": "Item and person means",
+   "auc": {
+    "value": 0.72552734375,
+    "lo": 0.6739389253234727,
+    "hi": 0.7764958705982445
+   },
+   "logloss": {
+    "value": 0.5611489454816649,
+    "lo": 0.5123658497096794,
+    "hi": 0.6082277144528344
+   },
+   "accuracy": {
+    "value": 0.7270833333333333,
+    "lo": 0.6854166666666667,
+    "hi": 0.7666666666666667
+   }
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "label": "Item mean",
+   "auc": {
+    "value": 0.689931640625,
+    "lo": 0.6413662895266717,
+    "hi": 0.7384607613137485
+   },
+   "logloss": {
+    "value": 0.5893012511453681,
+    "lo": 0.5398280217520218,
+    "hi": 0.6385988850979701
+   },
+   "accuracy": {
+    "value": 0.6979166666666666,
+    "lo": 0.65,
+    "hi": 0.74375
+   }
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "label": "Person mean",
+   "auc": {
+    "value": 0.62375,
+    "lo": 0.5615267586769159,
+    "hi": 0.679001808356499
+   },
+   "logloss": {
+    "value": 0.618783694135978,
+    "lo": 0.5758639497487514,
+    "hi": 0.6624994398898382
+   },
+   "accuracy": {
+    "value": 0.675,
+    "lo": 0.6291145833333334,
+    "hi": 0.7208333333333333
+   }
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "label": "Global rate",
+   "auc": {
+    "value": 0.5,
+    "lo": 0.5,
+    "hi": 0.5
+   },
+   "logloss": {
+    "value": 0.6440860301278151,
+    "lo": 0.5981639748545342,
+    "hi": 0.6920046964999341
+   },
+   "accuracy": {
+    "value": 0.6666666666666666,
+    "lo": 0.6166666666666667,
+    "hi": 0.7145833333333333
+   }
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "label": "RT-J",
+   "auc": {
+    "value": 0.6769861881714083,
+    "lo": 0.6144023415968471,
+    "hi": 0.7366321179127865
+   },
+   "logloss": {
+    "value": 0.6378378401135365,
+    "lo": 0.6322202864643506,
+    "hi": 0.6434438929094627
+   },
+   "accuracy": {
+    "value": 0.8354166666666667,
+    "lo": 0.8020833333333334,
+    "hi": 0.86875
+   }
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "label": "2PL",
+   "auc": {
+    "value": 0.896352260653996,
+    "lo": 0.8644149305555555,
+    "hi": 0.9267250712250712
+   },
+   "logloss": {
+    "value": 0.2971645430354054,
+    "lo": 0.24232094558546594,
+    "hi": 0.3515744763621691
+   },
+   "accuracy": {
+    "value": 0.85625,
+    "lo": 0.8229166666666666,
+    "hi": 0.8896354166666663
+   }
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "label": "1PL",
+   "auc": {
+    "value": 0.8819501829772164,
+    "lo": 0.846704507961759,
+    "hi": 0.9148016652043004
+   },
+   "logloss": {
+    "value": 0.31456480206099613,
+    "lo": 0.2589198830340394,
+    "hi": 0.37044746005949736
+   },
+   "accuracy": {
+    "value": 0.84375,
+    "lo": 0.8083333333333333,
+    "hi": 0.8791666666666667
+   }
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "label": "Item and person means",
+   "auc": {
+    "value": 0.8802974855388974,
+    "lo": 0.8452792113324914,
+    "hi": 0.913555765820943
+   },
+   "logloss": {
+    "value": 0.315635164653223,
+    "lo": 0.2615967083841445,
+    "hi": 0.3701590332114713
+   },
+   "accuracy": {
+    "value": 0.8458333333333333,
+    "lo": 0.8104166666666667,
+    "hi": 0.88125
+   }
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "label": "Item mean",
+   "auc": {
+    "value": 0.8828208003777595,
+    "lo": 0.8487341744958877,
+    "hi": 0.9156903017049501
+   },
+   "logloss": {
+    "value": 0.3117507567128399,
+    "lo": 0.2577628802376424,
+    "hi": 0.36609492010355893
+   },
+   "accuracy": {
+    "value": 0.8583333333333333,
+    "lo": 0.825,
+    "hi": 0.8916666666666667
+   }
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "label": "Person mean",
+   "auc": {
+    "value": 0.48949356628497226,
+    "lo": 0.42008236415201705,
+    "hi": 0.5566936725744749
+   },
+   "logloss": {
+    "value": 0.4845572606635135,
+    "lo": 0.42512886614243584,
+    "hi": 0.544954850616933
+   },
+   "accuracy": {
+    "value": 0.8208333333333333,
+    "lo": 0.7854166666666667,
+    "hi": 0.85625
+   }
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "label": "Global rate",
+   "auc": {
+    "value": 0.5,
+    "lo": 0.5,
+    "hi": 0.5
+   },
+   "logloss": {
+    "value": 0.4739710675175431,
+    "lo": 0.41176134492934935,
+    "hi": 0.5361807901057368
+   },
+   "accuracy": {
+    "value": 0.8208333333333333,
+    "lo": 0.7854166666666667,
+    "hi": 0.85625
+   }
+  }
+ ],
+ "curves": [
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.6335305789809369,
+   "lo": 0.5834311147440493,
+   "hi": 0.682157452468636,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.6659073229522813,
+   "lo": 0.6492974269561831,
+   "hi": 0.6832889838905756,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.5979166666666667,
+   "lo": 0.55,
+   "hi": 0.6438020833333331,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.7409644957834314,
+   "lo": 0.6981114143244225,
+   "hi": 0.7831195520777452,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.5873942100425789,
+   "lo": 0.5499376576315528,
+   "hi": 0.6273932377286877,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.6895833333333333,
+   "lo": 0.6479166666666667,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.741185954220112,
+   "lo": 0.6981844592550303,
+   "hi": 0.7834795354102303,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.5873508170752113,
+   "lo": 0.5498477902801315,
+   "hi": 0.6274462982689616,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.6895833333333333,
+   "lo": 0.6479166666666667,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.741185954220112,
+   "lo": 0.6981844592550303,
+   "hi": 0.7834795354102303,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.5873818088998004,
+   "lo": 0.5497755505134989,
+   "hi": 0.627579927441679,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.6895833333333333,
+   "lo": 0.6479166666666667,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.741185954220112,
+   "lo": 0.6981844592550303,
+   "hi": 0.7834795354102303,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.5873818088998004,
+   "lo": 0.5497755505134989,
+   "hi": 0.627579927441679,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.6895833333333333,
+   "lo": 0.6479166666666667,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.6831313214660646,
+   "lo": 0.6715585859803971,
+   "hi": 0.6958062222360816,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.5708333333333333,
+   "lo": 0.5229166666666667,
+   "hi": 0.6145833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.6831313214660646,
+   "lo": 0.6715585859803971,
+   "hi": 0.6958062222360816,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.5708333333333333,
+   "lo": 0.5229166666666667,
+   "hi": 0.6145833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.6711962298915739,
+   "lo": 0.625451598659073,
+   "hi": 0.7148569268487358,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.6569428850633421,
+   "lo": 0.6424052245243346,
+   "hi": 0.6728330303529543,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.6145833333333334,
+   "lo": 0.5729166666666666,
+   "hi": 0.65625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.7468730068740699,
+   "lo": 0.7042734223421397,
+   "hi": 0.7885924611152033,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.5838818836507684,
+   "lo": 0.5455286929950518,
+   "hi": 0.6243757577453323,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.6770833333333334,
+   "lo": 0.6354166666666666,
+   "hi": 0.71875,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.746997023598611,
+   "lo": 0.7049115449216653,
+   "hi": 0.7883587343800946,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.5838415017211162,
+   "lo": 0.5455611360408584,
+   "hi": 0.6240571140438538,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.68125,
+   "lo": 0.6395833333333333,
+   "hi": 0.7208333333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.7315923747431082,
+   "lo": 0.6870325178577532,
+   "hi": 0.7751583225404395,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.6100085482893228,
+   "lo": 0.5653820085392448,
+   "hi": 0.6562085766266087,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.6875,
+   "lo": 0.6479166666666667,
+   "hi": 0.7291666666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.7413188292821203,
+   "lo": 0.6983485582583657,
+   "hi": 0.7835745179878087,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.5873241450069848,
+   "lo": 0.5497357649589679,
+   "hi": 0.6274530707041004,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.6895833333333333,
+   "lo": 0.6479166666666667,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.5328112819785983,
+   "lo": 0.4842301662901319,
+   "hi": 0.5828007232377944,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.7289339923697721,
+   "lo": 0.6928324985905888,
+   "hi": 0.7621473666466209,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.5333333333333333,
+   "lo": 0.48541666666666666,
+   "hi": 0.5854166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.6831320277247644,
+   "lo": 0.6715653468736689,
+   "hi": 0.6958002972283452,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.5708333333333333,
+   "lo": 0.5229166666666667,
+   "hi": 0.6145833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.6703103961448516,
+   "lo": 0.6185413676925801,
+   "hi": 0.7177807360015472,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.6547344480671071,
+   "lo": 0.6404021939458338,
+   "hi": 0.6709010912359658,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.6229166666666667,
+   "lo": 0.5770833333333333,
+   "hi": 0.6666666666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.7546063354829565,
+   "lo": 0.714165433373019,
+   "hi": 0.7946756274640946,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.5776629370474475,
+   "lo": 0.5397038869192282,
+   "hi": 0.6177141845477758,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.6854166666666667,
+   "lo": 0.64375,
+   "hi": 0.725052083333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.7525866345404294,
+   "lo": 0.7104671059490711,
+   "hi": 0.7928041892720668,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.5789335122691653,
+   "lo": 0.5416753953993616,
+   "hi": 0.6187018989563289,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.6875,
+   "lo": 0.6458333333333334,
+   "hi": 0.7270833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.7391928282899866,
+   "lo": 0.6957613835863361,
+   "hi": 0.781387000038161,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.599319032694013,
+   "lo": 0.5543321323532211,
+   "hi": 0.6465804842578912,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.6645833333333333,
+   "lo": 0.6229166666666667,
+   "hi": 0.7021354166666663,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.7413011126071859,
+   "lo": 0.6983015553307912,
+   "hi": 0.783665398167852,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.587338601681619,
+   "lo": 0.5497799801284062,
+   "hi": 0.6274379236204551,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.6895833333333333,
+   "lo": 0.6479166666666667,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.5614059953227978,
+   "lo": 0.5082358023568244,
+   "hi": 0.6140972993649846,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.718419236350289,
+   "lo": 0.6767869755157432,
+   "hi": 0.7606014368475391,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.5666666666666667,
+   "lo": 0.5166666666666667,
+   "hi": 0.6145833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.6831303528941829,
+   "lo": 0.671549247585165,
+   "hi": 0.6958144206135835,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.5708333333333333,
+   "lo": 0.5229166666666667,
+   "hi": 0.6145833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.65301892140883,
+   "lo": 0.6037934227533828,
+   "hi": 0.7032944177787935,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.6630668741435299,
+   "lo": 0.6486759011568352,
+   "hi": 0.6773788272670157,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.6,
+   "lo": 0.5541666666666667,
+   "hi": 0.6458333333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.7555098859046134,
+   "lo": 0.7128223333112993,
+   "hi": 0.7946285859311208,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.577181899528211,
+   "lo": 0.5374994601700009,
+   "hi": 0.6203239311330786,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.6895833333333333,
+   "lo": 0.6479166666666667,
+   "hi": 0.7291666666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.7555984692792856,
+   "lo": 0.7125639226390998,
+   "hi": 0.7961119318946251,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.5783141829574429,
+   "lo": 0.5406711959530992,
+   "hi": 0.6204687008286781,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.6895833333333333,
+   "lo": 0.6479166666666667,
+   "hi": 0.7291666666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.7442597973212387,
+   "lo": 0.6998728303291639,
+   "hi": 0.7841578477146921,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.5936492948357786,
+   "lo": 0.5496595568144961,
+   "hi": 0.6426540308776468,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.6916666666666667,
+   "lo": 0.6520833333333333,
+   "hi": 0.7291666666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.7415491460562682,
+   "lo": 0.698487761339757,
+   "hi": 0.7837583144166509,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.5873140218104145,
+   "lo": 0.5497494176960025,
+   "hi": 0.6274327237604482,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.6895833333333333,
+   "lo": 0.6479166666666667,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.5658705974062788,
+   "lo": 0.509770975614494,
+   "hi": 0.6180033009223432,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.7107375793516034,
+   "lo": 0.6709119839079485,
+   "hi": 0.7535505810182469,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.5583333333333333,
+   "lo": 0.5104166666666666,
+   "hi": 0.6083333333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.6831316532385708,
+   "lo": 0.6715617670064231,
+   "hi": 0.6958034333975895,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.5708333333333333,
+   "lo": 0.5229166666666667,
+   "hi": 0.6145833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.6313337112890652,
+   "lo": 0.5865251525925477,
+   "hi": 0.6779359618143763,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.6642890251383065,
+   "lo": 0.6498965040012659,
+   "hi": 0.677972029166052,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.6166666666666667,
+   "lo": 0.575,
+   "hi": 0.6604166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.760984338459358,
+   "lo": 0.7185279615112918,
+   "hi": 0.7995372441620355,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.5714694339581137,
+   "lo": 0.5313167150281201,
+   "hi": 0.61447733896131,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.6875,
+   "lo": 0.6479166666666667,
+   "hi": 0.7270833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.7608426050598823,
+   "lo": 0.7184007748696394,
+   "hi": 0.8006202927130258,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.5722935632152967,
+   "lo": 0.5335086103310819,
+   "hi": 0.6146135019576385,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.6854166666666667,
+   "lo": 0.6458333333333334,
+   "hi": 0.725,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.7556073276167529,
+   "lo": 0.7136164671959832,
+   "hi": 0.7946889203433216,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.5797452846777179,
+   "lo": 0.5362204766611712,
+   "hi": 0.6254656624650381,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.6854166666666667,
+   "lo": 0.64375,
+   "hi": 0.725,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.7414959960314648,
+   "lo": 0.6984556869250321,
+   "hi": 0.7837380401914698,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.5873532624996597,
+   "lo": 0.549866783707109,
+   "hi": 0.6276795110554855,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.6895833333333333,
+   "lo": 0.6479166666666667,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.5852880731344341,
+   "lo": 0.5254642194332597,
+   "hi": 0.6360201740480675,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.6938473304202091,
+   "lo": 0.6591989150480504,
+   "hi": 0.7310417866381246,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.5625,
+   "lo": 0.5104166666666666,
+   "hi": 0.6104166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.683134089665655,
+   "lo": 0.6715848597923945,
+   "hi": 0.6957832461935117,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.5708333333333333,
+   "lo": 0.5229166666666667,
+   "hi": 0.6145833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.6590337325490752,
+   "lo": 0.6096586363865897,
+   "hi": 0.7073532198969058,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.6591971093320067,
+   "lo": 0.6456350988525105,
+   "hi": 0.6730949256647352,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.59375,
+   "lo": 0.55,
+   "hi": 0.6354166666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.7708525263978456,
+   "lo": 0.7274147797812336,
+   "hi": 0.8100073041821892,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.5637673760275306,
+   "lo": 0.5239955956993176,
+   "hi": 0.6074500457163066,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.6958333333333333,
+   "lo": 0.65625,
+   "hi": 0.7354166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.7608426050598823,
+   "lo": 0.7174667235886948,
+   "hi": 0.8005767108555815,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.5724920989613842,
+   "lo": 0.5332745294709696,
+   "hi": 0.6141036887000894,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.6979166666666666,
+   "lo": 0.6604166666666667,
+   "hi": 0.7354166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.7640758982354192,
+   "lo": 0.7211384061072094,
+   "hi": 0.8017013315399305,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.5701005160561003,
+   "lo": 0.5301812507233751,
+   "hi": 0.6134423220220275,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.7020833333333333,
+   "lo": 0.6645833333333333,
+   "hi": 0.7395833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.7408759124087592,
+   "lo": 0.6979184806056754,
+   "hi": 0.7831592643053004,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.5873890219525923,
+   "lo": 0.549937160458348,
+   "hi": 0.6276943147003122,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.6895833333333333,
+   "lo": 0.6479166666666667,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.5910282758131954,
+   "lo": 0.5285934743899317,
+   "hi": 0.6522680682217449,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.6768713981211184,
+   "lo": 0.6444335104479293,
+   "hi": 0.7088311870277847,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.5625,
+   "lo": 0.5104166666666666,
+   "hi": 0.6125520833333331,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.6831299843265409,
+   "lo": 0.671545673497469,
+   "hi": 0.6958175628536198,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.5708333333333333,
+   "lo": 0.5229166666666667,
+   "hi": 0.6145833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.6705584295939339,
+   "lo": 0.6222935447593343,
+   "hi": 0.7167012709796222,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.655651657046641,
+   "lo": 0.6430722930489405,
+   "hi": 0.6685063577432859,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.6416666666666667,
+   "lo": 0.6020833333333333,
+   "hi": 0.68125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.7658564240663313,
+   "lo": 0.7220975899957055,
+   "hi": 0.80575575754166,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.5679484341910339,
+   "lo": 0.5266632748221478,
+   "hi": 0.6138341063198629,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.6895833333333333,
+   "lo": 0.6458333333333334,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.7621004889802282,
+   "lo": 0.7197978025864115,
+   "hi": 0.800760861355766,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.57293284621398,
+   "lo": 0.5329489208970466,
+   "hi": 0.6167967908255401,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.6979166666666666,
+   "lo": 0.65625,
+   "hi": 0.7375,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.768336758557154,
+   "lo": 0.7269698272599213,
+   "hi": 0.8048987929330537,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.5679308195709815,
+   "lo": 0.5301863546044643,
+   "hi": 0.6095168569028254,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.6958333333333333,
+   "lo": 0.6541666666666667,
+   "hi": 0.7354166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.7418680462050883,
+   "lo": 0.6983506000464633,
+   "hi": 0.7839187994439398,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.5872480047946677,
+   "lo": 0.5497800427557672,
+   "hi": 0.627814861803398,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.6833333333333333,
+   "lo": 0.6416666666666667,
+   "hi": 0.7229166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.5807880377010842,
+   "lo": 0.5206485744142771,
+   "hi": 0.6375736315269855,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.6737216984377802,
+   "lo": 0.6468520200514498,
+   "hi": 0.7003589866146269,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.55,
+   "lo": 0.49583333333333335,
+   "hi": 0.6020833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.6831270632854924,
+   "lo": 0.6715169290832063,
+   "hi": 0.6958429245546628,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.5708333333333333,
+   "lo": 0.5229166666666667,
+   "hi": 0.6145833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.6296329104953582,
+   "lo": 0.5824577898388416,
+   "hi": 0.6756230743911111,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.664553895131396,
+   "lo": 0.6509227953084183,
+   "hi": 0.6786038729126818,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.6041666666666666,
+   "lo": 0.5624479166666667,
+   "hi": 0.6458333333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.7654135071929701,
+   "lo": 0.7226179827951172,
+   "hi": 0.8029378387118736,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.5650133711810875,
+   "lo": 0.5244562445541204,
+   "hi": 0.6079039055537658,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.68125,
+   "lo": 0.6395833333333333,
+   "hi": 0.7229166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.7646339734958543,
+   "lo": 0.7228511429599942,
+   "hi": 0.8029725497344812,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.5701656418416541,
+   "lo": 0.5307833696477465,
+   "hi": 0.6127716653813656,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.6958333333333333,
+   "lo": 0.65625,
+   "hi": 0.7354166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.7647668485578627,
+   "lo": 0.7229398230482682,
+   "hi": 0.8030539590850209,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.5693239380613687,
+   "lo": 0.5312543730316767,
+   "hi": 0.6097415623726916,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.6979166666666666,
+   "lo": 0.65625,
+   "hi": 0.7395833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.7415491460562682,
+   "lo": 0.6986684923205314,
+   "hi": 0.7838848808823101,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.5873482861423329,
+   "lo": 0.5497451666837138,
+   "hi": 0.6278611239105709,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.6833333333333333,
+   "lo": 0.6416666666666667,
+   "hi": 0.7229166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.5947133441995607,
+   "lo": 0.5411193012768006,
+   "hi": 0.647183289353866,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.670593063418144,
+   "lo": 0.6466215021060479,
+   "hi": 0.6947555697307511,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.5708333333333333,
+   "lo": 0.5208333333333334,
+   "hi": 0.61875,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.6831145037011626,
+   "lo": 0.6713832398785642,
+   "hi": 0.6959630307449608,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.5708333333333333,
+   "lo": 0.5229166666666667,
+   "hi": 0.6145833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 100,
+   "metric": "auc",
+   "value": 0.6421054496492098,
+   "lo": 0.5933407259433433,
+   "hi": 0.6856533523493615,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 100,
+   "metric": "logloss",
+   "value": 0.6585555191164602,
+   "lo": 0.6456510546098403,
+   "hi": 0.6713096255154548,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "rt",
+   "k": 100,
+   "metric": "accuracy",
+   "value": 0.6208333333333333,
+   "lo": 0.5770833333333333,
+   "hi": 0.6666666666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 100,
+   "metric": "auc",
+   "value": 0.7697540925519099,
+   "lo": 0.7277476835664336,
+   "hi": 0.8078305088184572,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 100,
+   "metric": "logloss",
+   "value": 0.5621589814655629,
+   "lo": 0.522765307264861,
+   "hi": 0.6049854758442412,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "k": 100,
+   "metric": "accuracy",
+   "value": 0.7,
+   "lo": 0.6604166666666667,
+   "hi": 0.7395833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 100,
+   "metric": "auc",
+   "value": 0.7670965913117426,
+   "lo": 0.7254423092427842,
+   "hi": 0.8048980262174512,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 100,
+   "metric": "logloss",
+   "value": 0.5673493630230532,
+   "lo": 0.5278425830277763,
+   "hi": 0.6100795093817908,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "1pl",
+   "k": 100,
+   "metric": "accuracy",
+   "value": 0.6916666666666667,
+   "lo": 0.6520833333333333,
+   "hi": 0.7291666666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 100,
+   "metric": "auc",
+   "value": 0.7683101835447523,
+   "lo": 0.7269387457000211,
+   "hi": 0.8065098711736177,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 100,
+   "metric": "logloss",
+   "value": 0.5666303963064138,
+   "lo": 0.5292228973537199,
+   "hi": 0.606508635901049,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item_person",
+   "k": 100,
+   "metric": "accuracy",
+   "value": 0.6916666666666667,
+   "lo": 0.6520833333333333,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 100,
+   "metric": "auc",
+   "value": 0.7413542626319892,
+   "lo": 0.6978543700794559,
+   "hi": 0.7841945252144918,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 100,
+   "metric": "logloss",
+   "value": 0.5870979543215628,
+   "lo": 0.5492254415660908,
+   "hi": 0.6272100177642472,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "k": 100,
+   "metric": "accuracy",
+   "value": 0.6833333333333333,
+   "lo": 0.6416666666666667,
+   "hi": 0.7229166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 100,
+   "metric": "auc",
+   "value": 0.6025795478704556,
+   "lo": 0.5490916247936752,
+   "hi": 0.6564935579225558,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 100,
+   "metric": "logloss",
+   "value": 0.6671781467519142,
+   "lo": 0.6444636465996997,
+   "hi": 0.6901382460754162,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "person",
+   "k": 100,
+   "metric": "accuracy",
+   "value": 0.6083333333333333,
+   "lo": 0.5604166666666667,
+   "hi": 0.6541666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 100,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 100,
+   "metric": "logloss",
+   "value": 0.6831063619421247,
+   "lo": 0.6712847562302711,
+   "hi": 0.696053834864631,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "global",
+   "k": 100,
+   "metric": "accuracy",
+   "value": 0.5708333333333333,
+   "lo": 0.5229166666666667,
+   "hi": 0.6145833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.6262890625,
+   "lo": 0.577972192565898,
+   "hi": 0.6734082526949267,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.6492160559898658,
+   "lo": 0.6362869319706489,
+   "hi": 0.6629684353823485,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.6729166666666667,
+   "lo": 0.625,
+   "hi": 0.71875,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.688017578125,
+   "lo": 0.639306567561429,
+   "hi": 0.7366783665750706,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.5910453178154624,
+   "lo": 0.5409934540668505,
+   "hi": 0.6407296169645953,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.6979166666666666,
+   "lo": 0.65,
+   "hi": 0.74375,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.6884375,
+   "lo": 0.6396071918021775,
+   "hi": 0.7373977812077909,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.5908472942033118,
+   "lo": 0.541112412372328,
+   "hi": 0.6404429461714561,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.6979166666666666,
+   "lo": 0.65,
+   "hi": 0.74375,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.689765625,
+   "lo": 0.6406021473011514,
+   "hi": 0.7383828630781297,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.5894860982250253,
+   "lo": 0.5394987228654489,
+   "hi": 0.6387175688552194,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.6979166666666666,
+   "lo": 0.65,
+   "hi": 0.74375,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.689765625,
+   "lo": 0.6406021473011514,
+   "hi": 0.7383828630781297,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.5894860982250253,
+   "lo": 0.5394987228654489,
+   "hi": 0.6387175688552194,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.6979166666666666,
+   "lo": 0.65,
+   "hi": 0.74375,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.6446724447181097,
+   "lo": 0.5982587661665442,
+   "hi": 0.6931041092936567,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.6666666666666666,
+   "lo": 0.6166666666666667,
+   "hi": 0.7145833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.6446724447181097,
+   "lo": 0.5982587661665442,
+   "hi": 0.6931041092936567,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.6666666666666666,
+   "lo": 0.6166666666666667,
+   "hi": 0.7145833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.6279296875,
+   "lo": 0.5728765533183958,
+   "hi": 0.6846798265787984,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.6517146552053423,
+   "lo": 0.6392216277822195,
+   "hi": 0.6644602695801962,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.66875,
+   "lo": 0.6208333333333333,
+   "hi": 0.7166666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.695732421875,
+   "lo": 0.6474132686372269,
+   "hi": 0.7428891565517287,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.5863879664107132,
+   "lo": 0.5368716412079466,
+   "hi": 0.6343814657429989,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.7083333333333334,
+   "lo": 0.6645833333333333,
+   "hi": 0.75,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.692529296875,
+   "lo": 0.6430875470349868,
+   "hi": 0.7408852030433044,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.5876620317229152,
+   "lo": 0.5391465196706684,
+   "hi": 0.6354992434847616,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.7020833333333333,
+   "lo": 0.6583333333333333,
+   "hi": 0.7458333333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.66521484375,
+   "lo": 0.6123265288431697,
+   "hi": 0.7175843211494152,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.6412058476708495,
+   "lo": 0.5985890826790333,
+   "hi": 0.6842943206440801,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.64375,
+   "lo": 0.5979166666666667,
+   "hi": 0.6895833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.68990234375,
+   "lo": 0.6409565641357471,
+   "hi": 0.7382131370042274,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.5894217968934169,
+   "lo": 0.5394119512801119,
+   "hi": 0.6387761191109317,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.6979166666666666,
+   "lo": 0.65,
+   "hi": 0.74375,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.5171875,
+   "lo": 0.46541672842388215,
+   "hi": 0.5686535219733444,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.7087171558534294,
+   "lo": 0.6711716023230788,
+   "hi": 0.74626270938378,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.5625,
+   "lo": 0.5083333333333333,
+   "hi": 0.6166666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.6446459223259138,
+   "lo": 0.5982541044131285,
+   "hi": 0.6930547758001246,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.6666666666666666,
+   "lo": 0.6166666666666667,
+   "hi": 0.7145833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.596953125,
+   "lo": 0.5472602218459255,
+   "hi": 0.6452977240960592,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.6524645760826822,
+   "lo": 0.6394119109927893,
+   "hi": 0.6657731791520529,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.6708333333333333,
+   "lo": 0.6208333333333333,
+   "hi": 0.71875,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.70013671875,
+   "lo": 0.6521704512528088,
+   "hi": 0.7477780322080723,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.5834761792601234,
+   "lo": 0.5356063514113433,
+   "hi": 0.6312191470896249,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.7208333333333333,
+   "lo": 0.6770833333333334,
+   "hi": 0.7625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.69779296875,
+   "lo": 0.6502193978668853,
+   "hi": 0.7454497318405782,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.5841693657161383,
+   "lo": 0.5365641201323285,
+   "hi": 0.6305864294567562,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.7104166666666667,
+   "lo": 0.66875,
+   "hi": 0.7520833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.6683203125,
+   "lo": 0.6130465370238178,
+   "hi": 0.7206199139292259,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.6363808380455818,
+   "lo": 0.589145242036587,
+   "hi": 0.6832837315315401,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.6625,
+   "lo": 0.6208333333333333,
+   "hi": 0.7020833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.689638671875,
+   "lo": 0.6405435463186332,
+   "hi": 0.7379195212828142,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.5894651882512512,
+   "lo": 0.5394540790122735,
+   "hi": 0.6387664462533814,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.6979166666666666,
+   "lo": 0.65,
+   "hi": 0.74375,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.5408984375,
+   "lo": 0.4824834603204023,
+   "hi": 0.5987013964515653,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.6958572053434889,
+   "lo": 0.6545424176339895,
+   "hi": 0.737272316173289,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.6458333333333334,
+   "lo": 0.5979166666666667,
+   "hi": 0.693802083333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.6446363159156371,
+   "lo": 0.5982524243796282,
+   "hi": 0.6930368983879941,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.6666666666666666,
+   "lo": 0.6166666666666667,
+   "hi": 0.7145833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.64982421875,
+   "lo": 0.6008165130018401,
+   "hi": 0.7029385993272822,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.6488801328771526,
+   "lo": 0.6354942459143942,
+   "hi": 0.6625021793837378,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.6708333333333333,
+   "lo": 0.6208333333333333,
+   "hi": 0.71875,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.69978515625,
+   "lo": 0.6507303228639632,
+   "hi": 0.7480715877966855,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.5824493385183089,
+   "lo": 0.5355372064554574,
+   "hi": 0.6285506321587286,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.7083333333333334,
+   "lo": 0.6666666666666666,
+   "hi": 0.75,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.69634765625,
+   "lo": 0.6467442714337783,
+   "hi": 0.7448533065385681,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.5841617942261205,
+   "lo": 0.5368262125208162,
+   "hi": 0.630866885009832,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.70625,
+   "lo": 0.6645833333333333,
+   "hi": 0.7479166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.676142578125,
+   "lo": 0.623978768003163,
+   "hi": 0.7265448593217506,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.61004852967344,
+   "lo": 0.5671415739910318,
+   "hi": 0.6516544752279917,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.69375,
+   "lo": 0.6541666666666667,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.689736328125,
+   "lo": 0.6411887321430043,
+   "hi": 0.7380857240762354,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.5893419421700113,
+   "lo": 0.5392625552056981,
+   "hi": 0.638705245972586,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.7020833333333333,
+   "lo": 0.6583333333333333,
+   "hi": 0.7438020833333331,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.529375,
+   "lo": 0.47221434156455644,
+   "hi": 0.5866566660418376,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.669994321670346,
+   "lo": 0.6357230358013176,
+   "hi": 0.7047065736193591,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.6625,
+   "lo": 0.6145833333333334,
+   "hi": 0.7104687499999998,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.6446101479850918,
+   "lo": 0.5982478708457944,
+   "hi": 0.6929881763043587,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.6666666666666666,
+   "lo": 0.6166666666666667,
+   "hi": 0.7145833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.59552734375,
+   "lo": 0.5438384082651341,
+   "hi": 0.6471139399496898,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.6501227997319379,
+   "lo": 0.6377865086546658,
+   "hi": 0.6627249492140668,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.6833333333333333,
+   "lo": 0.6375,
+   "hi": 0.7291666666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.72166015625,
+   "lo": 0.6732923377692048,
+   "hi": 0.7702118767692538,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.5683695844894633,
+   "lo": 0.5221907689812413,
+   "hi": 0.612869704764257,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.7166666666666667,
+   "lo": 0.675,
+   "hi": 0.7583333333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.70998046875,
+   "lo": 0.6610918832807987,
+   "hi": 0.7560228260531652,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.5747069889103363,
+   "lo": 0.5280138797189283,
+   "hi": 0.6195047825134218,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.69375,
+   "lo": 0.6479166666666667,
+   "hi": 0.7395833333333334,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.6877734375,
+   "lo": 0.6376207595112146,
+   "hi": 0.7369538781838486,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.597360920186132,
+   "lo": 0.5505669275022161,
+   "hi": 0.6435050371228045,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.7125,
+   "lo": 0.6708333333333333,
+   "hi": 0.75625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.68978515625,
+   "lo": 0.6410792014858654,
+   "hi": 0.7383263140509517,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.5890635958070706,
+   "lo": 0.5390327431570433,
+   "hi": 0.6384038968409376,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.7020833333333333,
+   "lo": 0.6583333333333333,
+   "hi": 0.7438020833333331,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.5576171875,
+   "lo": 0.49759026756350305,
+   "hi": 0.6174762991693296,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.656577278267621,
+   "lo": 0.6159958454446274,
+   "hi": 0.6972717202379245,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.6541666666666667,
+   "lo": 0.6061979166666667,
+   "hi": 0.7020833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.6445698232334363,
+   "lo": 0.5982409197253261,
+   "hi": 0.692913026894073,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.6666666666666666,
+   "lo": 0.6166666666666667,
+   "hi": 0.7145833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.6098046875,
+   "lo": 0.5566629874967141,
+   "hi": 0.6583987721302113,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.6512186928301575,
+   "lo": 0.6387061231167771,
+   "hi": 0.6643962661056317,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.6729166666666667,
+   "lo": 0.6249479166666667,
+   "hi": 0.7208333333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.73265625,
+   "lo": 0.6832101610914636,
+   "hi": 0.7827079984443868,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.5578988797644218,
+   "lo": 0.5090677206238383,
+   "hi": 0.6054796979565273,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.7270833333333333,
+   "lo": 0.6875,
+   "hi": 0.7666666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.720625,
+   "lo": 0.671660015790619,
+   "hi": 0.7703265608872889,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.5662546225452523,
+   "lo": 0.5178891211076444,
+   "hi": 0.6136621695853227,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.7208333333333333,
+   "lo": 0.6791666666666667,
+   "hi": 0.7604166666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.707548828125,
+   "lo": 0.65881219025461,
+   "hi": 0.7586065649276225,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.5758251571354307,
+   "lo": 0.5270603213411333,
+   "hi": 0.6232245378248542,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.70625,
+   "lo": 0.6604166666666667,
+   "hi": 0.7479166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.690009765625,
+   "lo": 0.6411271392898391,
+   "hi": 0.7384369698937221,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.5892010199066797,
+   "lo": 0.5392611642446741,
+   "hi": 0.6386447006891924,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.7020833333333333,
+   "lo": 0.6583333333333333,
+   "hi": 0.7438020833333331,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.5904296875,
+   "lo": 0.5287229801376226,
+   "hi": 0.6502392727708035,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.6314699802424965,
+   "lo": 0.5869561917530818,
+   "hi": 0.6732623847444794,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.6916666666666667,
+   "lo": 0.6458333333333334,
+   "hi": 0.7354166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.6445538976055476,
+   "lo": 0.5982381966094775,
+   "hi": 0.6928833247318816,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.6666666666666666,
+   "lo": 0.6166666666666667,
+   "hi": 0.7145833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.61400390625,
+   "lo": 0.5592930110369065,
+   "hi": 0.6693413077826149,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.6492241363751151,
+   "lo": 0.6369533914103803,
+   "hi": 0.6620244926222693,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.6854166666666667,
+   "lo": 0.6395833333333333,
+   "hi": 0.7291666666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.74236328125,
+   "lo": 0.6933483917164289,
+   "hi": 0.7918346571413717,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.5524876622688925,
+   "lo": 0.5014973294111132,
+   "hi": 0.5995048037784649,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.7229166666666667,
+   "lo": 0.6770833333333334,
+   "hi": 0.7625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.72150390625,
+   "lo": 0.6711962612818745,
+   "hi": 0.770314299828238,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.565761034637459,
+   "lo": 0.5165996049203937,
+   "hi": 0.6140559686699549,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.7166666666666667,
+   "lo": 0.6729166666666667,
+   "hi": 0.7583333333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.720107421875,
+   "lo": 0.6699869539369001,
+   "hi": 0.7710208818091631,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.5693028622185674,
+   "lo": 0.5192369545790572,
+   "hi": 0.6185850776331622,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.7125,
+   "lo": 0.6645833333333333,
+   "hi": 0.75625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.690400390625,
+   "lo": 0.6420450428390807,
+   "hi": 0.7391957319387165,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.5892592063694916,
+   "lo": 0.5394999843823868,
+   "hi": 0.6387844249389282,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.7,
+   "lo": 0.6541666666666667,
+   "hi": 0.74375,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.6051171875,
+   "lo": 0.5467803396585212,
+   "hi": 0.6631760941496498,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.6246678391218475,
+   "lo": 0.5801959717740115,
+   "hi": 0.6678790043104237,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.6875,
+   "lo": 0.6436979166666668,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.6444949774947794,
+   "lo": 0.5982282315638698,
+   "hi": 0.6927733210748587,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.6666666666666666,
+   "lo": 0.6166666666666667,
+   "hi": 0.7145833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.570595703125,
+   "lo": 0.5124931626353982,
+   "hi": 0.6267574363730241,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.652035702507605,
+   "lo": 0.6392968855894341,
+   "hi": 0.6655651100760069,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.6770833333333334,
+   "lo": 0.6291666666666667,
+   "hi": 0.7229166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.739306640625,
+   "lo": 0.6907183908121381,
+   "hi": 0.7868493782421195,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.5510907701726069,
+   "lo": 0.5016826238266038,
+   "hi": 0.5974529067879576,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.7333333333333333,
+   "lo": 0.6916666666666667,
+   "hi": 0.7729166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.72484375,
+   "lo": 0.6737081184954051,
+   "hi": 0.7737006359874119,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.5606801541791755,
+   "lo": 0.5112083137988318,
+   "hi": 0.6096295949020168,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.7208333333333333,
+   "lo": 0.6770833333333334,
+   "hi": 0.7625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.722783203125,
+   "lo": 0.6720050312270359,
+   "hi": 0.7704653135170173,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.5612603715320487,
+   "lo": 0.5134504641142992,
+   "hi": 0.6079964486268411,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.7291666666666666,
+   "lo": 0.6875,
+   "hi": 0.7688020833333331,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.689521484375,
+   "lo": 0.6420213700691306,
+   "hi": 0.7379744765875322,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.5894021890216641,
+   "lo": 0.539782583910883,
+   "hi": 0.6390430256356494,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.7020833333333333,
+   "lo": 0.6583333333333333,
+   "hi": 0.7438020833333331,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.6158203125,
+   "lo": 0.5553534565747517,
+   "hi": 0.6701740503087501,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.6168036214105546,
+   "lo": 0.5745080204587657,
+   "hi": 0.6588643564143418,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.6875,
+   "lo": 0.64375,
+   "hi": 0.73125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 64,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 64,
+   "metric": "logloss",
+   "value": 0.6442960097410293,
+   "lo": 0.5981958789388024,
+   "hi": 0.6924004940563965,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 64,
+   "metric": "accuracy",
+   "value": 0.6666666666666666,
+   "lo": 0.6166666666666667,
+   "hi": 0.7145833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 128,
+   "metric": "auc",
+   "value": 0.61666015625,
+   "lo": 0.5616639769130856,
+   "hi": 0.6747633679167317,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 128,
+   "metric": "logloss",
+   "value": 0.6530261452978225,
+   "lo": 0.6403054792005203,
+   "hi": 0.665595343986167,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 128,
+   "metric": "accuracy",
+   "value": 0.6625,
+   "lo": 0.6145312500000001,
+   "hi": 0.7104166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 128,
+   "metric": "auc",
+   "value": 0.7369921875,
+   "lo": 0.6874568432226386,
+   "hi": 0.7862400864347645,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 128,
+   "metric": "logloss",
+   "value": 0.5540428692226201,
+   "lo": 0.5031950149733108,
+   "hi": 0.6007595170928074,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 128,
+   "metric": "accuracy",
+   "value": 0.7270833333333333,
+   "lo": 0.6854166666666667,
+   "hi": 0.7666666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 128,
+   "metric": "auc",
+   "value": 0.7245703125,
+   "lo": 0.6732598929403251,
+   "hi": 0.7752104032262508,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 128,
+   "metric": "logloss",
+   "value": 0.5637225524688299,
+   "lo": 0.5137941985267598,
+   "hi": 0.6119958808523353,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 128,
+   "metric": "accuracy",
+   "value": 0.7166666666666667,
+   "lo": 0.6708333333333333,
+   "hi": 0.7583333333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 128,
+   "metric": "auc",
+   "value": 0.72427734375,
+   "lo": 0.6731146032851419,
+   "hi": 0.774361325759121,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 128,
+   "metric": "logloss",
+   "value": 0.5622892099991635,
+   "lo": 0.5141107231120403,
+   "hi": 0.6098032066213814,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 128,
+   "metric": "accuracy",
+   "value": 0.7208333333333333,
+   "lo": 0.6770312500000001,
+   "hi": 0.7625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 128,
+   "metric": "auc",
+   "value": 0.69001953125,
+   "lo": 0.6415075831141961,
+   "hi": 0.7389574295235907,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 128,
+   "metric": "logloss",
+   "value": 0.5893363144924547,
+   "lo": 0.5397600977870698,
+   "hi": 0.6385720674579156,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 128,
+   "metric": "accuracy",
+   "value": 0.7,
+   "lo": 0.6541666666666667,
+   "hi": 0.74375,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 128,
+   "metric": "auc",
+   "value": 0.6181640625,
+   "lo": 0.5574401759530792,
+   "hi": 0.6738188813472819,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 128,
+   "metric": "logloss",
+   "value": 0.6198942417615944,
+   "lo": 0.5768897336221565,
+   "hi": 0.663107797470829,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 128,
+   "metric": "accuracy",
+   "value": 0.675,
+   "lo": 0.6291145833333334,
+   "hi": 0.7208333333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 128,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 128,
+   "metric": "logloss",
+   "value": 0.6441469526672076,
+   "lo": 0.5981729891964342,
+   "hi": 0.692119784114971,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 128,
+   "metric": "accuracy",
+   "value": 0.6666666666666666,
+   "lo": 0.6166666666666667,
+   "hi": 0.7145833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 160,
+   "metric": "auc",
+   "value": 0.55625,
+   "lo": 0.4986727964550783,
+   "hi": 0.6100516911573309,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 160,
+   "metric": "logloss",
+   "value": 0.6546238463288595,
+   "lo": 0.6420869269560636,
+   "hi": 0.667867706432088,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "rt",
+   "k": 160,
+   "metric": "accuracy",
+   "value": 0.6666666666666666,
+   "lo": 0.61875,
+   "hi": 0.7125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 160,
+   "metric": "auc",
+   "value": 0.73705078125,
+   "lo": 0.6866651898589687,
+   "hi": 0.7866807267749377,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 160,
+   "metric": "logloss",
+   "value": 0.5535293198222211,
+   "lo": 0.5030088487425959,
+   "hi": 0.600025035498446,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "k": 160,
+   "metric": "accuracy",
+   "value": 0.7333333333333333,
+   "lo": 0.6916666666666667,
+   "hi": 0.7729166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 160,
+   "metric": "auc",
+   "value": 0.72419921875,
+   "lo": 0.6717692894584826,
+   "hi": 0.7745615116651025,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 160,
+   "metric": "logloss",
+   "value": 0.5629143994380977,
+   "lo": 0.5130949948367008,
+   "hi": 0.6113922299904985,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "1pl",
+   "k": 160,
+   "metric": "accuracy",
+   "value": 0.7208333333333333,
+   "lo": 0.6791145833333334,
+   "hi": 0.7604166666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 160,
+   "metric": "auc",
+   "value": 0.72552734375,
+   "lo": 0.6739389253234727,
+   "hi": 0.7764958705982445,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 160,
+   "metric": "logloss",
+   "value": 0.5611489454816649,
+   "lo": 0.5123658497096794,
+   "hi": 0.6082277144528344,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item_person",
+   "k": 160,
+   "metric": "accuracy",
+   "value": 0.7270833333333333,
+   "lo": 0.6854166666666667,
+   "hi": 0.7666666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 160,
+   "metric": "auc",
+   "value": 0.689931640625,
+   "lo": 0.6413662895266717,
+   "hi": 0.7384607613137485,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 160,
+   "metric": "logloss",
+   "value": 0.5893012511453681,
+   "lo": 0.5398280217520218,
+   "hi": 0.6385988850979701,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "k": 160,
+   "metric": "accuracy",
+   "value": 0.6979166666666666,
+   "lo": 0.65,
+   "hi": 0.74375,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 160,
+   "metric": "auc",
+   "value": 0.62375,
+   "lo": 0.5615267586769159,
+   "hi": 0.679001808356499,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 160,
+   "metric": "logloss",
+   "value": 0.618783694135978,
+   "lo": 0.5758639497487514,
+   "hi": 0.6624994398898382,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "person",
+   "k": 160,
+   "metric": "accuracy",
+   "value": 0.675,
+   "lo": 0.6291145833333334,
+   "hi": 0.7208333333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 160,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 160,
+   "metric": "logloss",
+   "value": 0.6440860301278151,
+   "lo": 0.5981639748545342,
+   "hi": 0.6920046964999341,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "global",
+   "k": 160,
+   "metric": "accuracy",
+   "value": 0.6666666666666666,
+   "lo": 0.6166666666666667,
+   "hi": 0.7145833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.7931029394404439,
+   "lo": 0.7337592054950731,
+   "hi": 0.8472456000101424,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.6315274838148818,
+   "lo": 0.6250305185243251,
+   "hi": 0.6383028453826383,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.8395833333333333,
+   "lo": 0.80625,
+   "hi": 0.8729166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.8826879943336088,
+   "lo": 0.8484831765088493,
+   "hi": 0.9155543859733117,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.3119477557688094,
+   "lo": 0.2595783265885712,
+   "hi": 0.36410950043383605,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.8583333333333333,
+   "lo": 0.825,
+   "hi": 0.8916666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.8825404320623303,
+   "lo": 0.8487904750172438,
+   "hi": 0.9154208658854167,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.3119860471431545,
+   "lo": 0.2585397742107526,
+   "hi": 0.36609739619009274,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.8583333333333333,
+   "lo": 0.825,
+   "hi": 0.8916666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.8825404320623303,
+   "lo": 0.8487904750172438,
+   "hi": 0.9154208658854167,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.3120145520338081,
+   "lo": 0.25844806431160416,
+   "hi": 0.36626099482676716,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.8583333333333333,
+   "lo": 0.825,
+   "hi": 0.8916666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.8825404320623303,
+   "lo": 0.8487904750172438,
+   "hi": 0.9154208658854167,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.3120145520338081,
+   "lo": 0.25844806431160416,
+   "hi": 0.36626099482676716,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.8583333333333333,
+   "lo": 0.825,
+   "hi": 0.8916666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.47403418773904726,
+   "lo": 0.41175474104661364,
+   "hi": 0.5363136344314808,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.8208333333333333,
+   "lo": 0.7854166666666667,
+   "hi": 0.85625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 0,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 0,
+   "metric": "logloss",
+   "value": 0.47403418773904726,
+   "lo": 0.41175474104661364,
+   "hi": 0.5363136344314808,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 0,
+   "metric": "accuracy",
+   "value": 0.8208333333333333,
+   "lo": 0.7854166666666667,
+   "hi": 0.85625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.7484063274701924,
+   "lo": 0.6891627417980031,
+   "hi": 0.8003958176746245,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.6330299647273743,
+   "lo": 0.6272879405938269,
+   "hi": 0.6388619612368817,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.8291666666666667,
+   "lo": 0.79375,
+   "hi": 0.8625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.8766084287569355,
+   "lo": 0.8415086526085807,
+   "hi": 0.9111289796808352,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.31815208015729196,
+   "lo": 0.26362632859651075,
+   "hi": 0.3723912332668313,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.85625,
+   "lo": 0.8229166666666666,
+   "hi": 0.8895833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.8809910282139063,
+   "lo": 0.846834048697831,
+   "hi": 0.9137718227339271,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.3145769848788253,
+   "lo": 0.2601693149554098,
+   "hi": 0.36897514027869865,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.85625,
+   "lo": 0.825,
+   "hi": 0.8875,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.8685515287451304,
+   "lo": 0.8328810484521691,
+   "hi": 0.9035166084214004,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.380673486512691,
+   "lo": 0.33531771197585863,
+   "hi": 0.42647370734840656,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.8354166666666667,
+   "lo": 0.8020833333333334,
+   "hi": 0.86875,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.8825404320623303,
+   "lo": 0.8487904750172438,
+   "hi": 0.9154208658854167,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.31208679417523055,
+   "lo": 0.25849744867368013,
+   "hi": 0.3663442083336874,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.8583333333333333,
+   "lo": 0.825,
+   "hi": 0.8916666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.48252862708062805,
+   "lo": 0.44597483980773645,
+   "hi": 0.519123206916019,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.5960804952623774,
+   "lo": 0.5599790014831941,
+   "hi": 0.6336260487927281,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.725,
+   "lo": 0.6708333333333333,
+   "hi": 0.7770833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 1,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 1,
+   "metric": "logloss",
+   "value": 0.47406222510976387,
+   "lo": 0.4117519786373122,
+   "hi": 0.5363724715822156,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 1,
+   "metric": "accuracy",
+   "value": 0.8208333333333333,
+   "lo": 0.7854166666666667,
+   "hi": 0.85625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.788041553535592,
+   "lo": 0.7359558902882317,
+   "hi": 0.8395269331947989,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.6333980952335782,
+   "lo": 0.6275502413630238,
+   "hi": 0.6390992102345414,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.8354166666666667,
+   "lo": 0.8,
+   "hi": 0.8708333333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.8715027741707,
+   "lo": 0.8355147351206644,
+   "hi": 0.9074131399721101,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.3225587470087421,
+   "lo": 0.26631524105926857,
+   "hi": 0.3792655699149875,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.85625,
+   "lo": 0.8229166666666666,
+   "hi": 0.8895833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.8800613859048518,
+   "lo": 0.8458319391504702,
+   "hi": 0.9131818411690251,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.31524248018551165,
+   "lo": 0.26075941207323067,
+   "hi": 0.3697636124404984,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.85625,
+   "lo": 0.8229166666666666,
+   "hi": 0.8895833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.8620440325817496,
+   "lo": 0.8260075472658286,
+   "hi": 0.8976662322954375,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.36581998456538944,
+   "lo": 0.3181340441823344,
+   "hi": 0.4122458847443678,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.8333333333333334,
+   "lo": 0.8020833333333334,
+   "hi": 0.8666666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.8825404320623303,
+   "lo": 0.8487904750172438,
+   "hi": 0.9154208658854167,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.31209167112667496,
+   "lo": 0.25845688199971173,
+   "hi": 0.36634478934836345,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.8583333333333333,
+   "lo": 0.825,
+   "hi": 0.8916666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.46440798016763074,
+   "lo": 0.4142445272190744,
+   "hi": 0.515529522165598,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.5731319228873102,
+   "lo": 0.5322596870693749,
+   "hi": 0.6133593246723595,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.6083333333333333,
+   "lo": 0.5458333333333333,
+   "hi": 0.668802083333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 2,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 2,
+   "metric": "logloss",
+   "value": 0.47406557649436076,
+   "lo": 0.41175165539083236,
+   "hi": 0.536379497597889,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 2,
+   "metric": "accuracy",
+   "value": 0.8208333333333333,
+   "lo": 0.7854166666666667,
+   "hi": 0.85625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.7226714673592256,
+   "lo": 0.6681922703355454,
+   "hi": 0.778948352364237,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.6364141578469206,
+   "lo": 0.6305456554767283,
+   "hi": 0.6419917259092689,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.825,
+   "lo": 0.7916145833333333,
+   "hi": 0.8583333333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.8686695785621532,
+   "lo": 0.8310032675893916,
+   "hi": 0.905675416373501,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.3240827702425721,
+   "lo": 0.2658272344132585,
+   "hi": 0.38261898549877194,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.8520833333333333,
+   "lo": 0.8166666666666667,
+   "hi": 0.8854166666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.8793530870027152,
+   "lo": 0.845060893159751,
+   "hi": 0.9134738740391543,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.3147863035285314,
+   "lo": 0.2588730857476498,
+   "hi": 0.36983872816377844,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.8583333333333333,
+   "lo": 0.825,
+   "hi": 0.8916666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.8653346712312596,
+   "lo": 0.8272171749266132,
+   "hi": 0.9022584849589389,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.34015248094516853,
+   "lo": 0.2887708224086209,
+   "hi": 0.39049995157616,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.8458333333333333,
+   "lo": 0.8104166666666667,
+   "hi": 0.88125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.8820092078857278,
+   "lo": 0.8482171532728392,
+   "hi": 0.9151586886127184,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.3121647548658399,
+   "lo": 0.2584925341916445,
+   "hi": 0.3665038707172834,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.8583333333333333,
+   "lo": 0.825,
+   "hi": 0.8916666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.5030692952425924,
+   "lo": 0.4418745134441041,
+   "hi": 0.5641056168169264,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.5226912559711253,
+   "lo": 0.475376277925733,
+   "hi": 0.5668476489842602,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.7291666666666666,
+   "lo": 0.6770833333333334,
+   "hi": 0.7833333333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 4,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 4,
+   "metric": "logloss",
+   "value": 0.4740377826009162,
+   "lo": 0.4117543810318802,
+   "hi": 0.536321184169952,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 4,
+   "metric": "accuracy",
+   "value": 0.8208333333333333,
+   "lo": 0.7854166666666667,
+   "hi": 0.85625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.7721343406917719,
+   "lo": 0.7226009671076103,
+   "hi": 0.8204345891639958,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.6340135322540045,
+   "lo": 0.6277877533219958,
+   "hi": 0.6403822779579451,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.8041666666666667,
+   "lo": 0.7666666666666667,
+   "hi": 0.84375,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.8710600873568646,
+   "lo": 0.8334988918094813,
+   "hi": 0.9089098189965843,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.32220846509752427,
+   "lo": 0.2617509463906425,
+   "hi": 0.38403449343703505,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.8520833333333333,
+   "lo": 0.8166666666666667,
+   "hi": 0.887552083333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.8769035532994924,
+   "lo": 0.8414707800838713,
+   "hi": 0.9115134655070138,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.316657937690893,
+   "lo": 0.2602670664199091,
+   "hi": 0.3735980935716322,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.8604166666666667,
+   "lo": 0.8270833333333333,
+   "hi": 0.89375,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.8627375752567583,
+   "lo": 0.8220824710654028,
+   "hi": 0.9015886929040945,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.3335073818746936,
+   "lo": 0.2763944622297551,
+   "hi": 0.38936044222558513,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.8541666666666666,
+   "lo": 0.81875,
+   "hi": 0.8895833333333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.8819206705229606,
+   "lo": 0.8478608897595041,
+   "hi": 0.9149530665644448,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.3121919386603665,
+   "lo": 0.258458004054133,
+   "hi": 0.36656084687692797,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.8583333333333333,
+   "lo": 0.825,
+   "hi": 0.8916666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.4886081926573014,
+   "lo": 0.4199940043372879,
+   "hi": 0.5556299870142891,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.508090695804248,
+   "lo": 0.4522915442672983,
+   "hi": 0.5654812019697643,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.8083333333333333,
+   "lo": 0.76875,
+   "hi": 0.8479166666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 8,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 8,
+   "metric": "logloss",
+   "value": 0.47398150524630517,
+   "lo": 0.4117602157247469,
+   "hi": 0.5362027947678634,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 8,
+   "metric": "accuracy",
+   "value": 0.8208333333333333,
+   "lo": 0.7854166666666667,
+   "hi": 0.85625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.7384311179317672,
+   "lo": 0.680083359491335,
+   "hi": 0.794297138047138,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.637013661140026,
+   "lo": 0.6311192325413354,
+   "hi": 0.6430952933156648,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.83125,
+   "lo": 0.7916666666666666,
+   "hi": 0.86875,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.882569944516586,
+   "lo": 0.8459100094282777,
+   "hi": 0.9167920368420925,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.3104231570572583,
+   "lo": 0.2534987868961969,
+   "hi": 0.36876187227578777,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.85,
+   "lo": 0.8125,
+   "hi": 0.8854166666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.8810057844410342,
+   "lo": 0.8466217909741917,
+   "hi": 0.9146139618195884,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.312106477903768,
+   "lo": 0.25838853893775804,
+   "hi": 0.3669642387883257,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.85,
+   "lo": 0.8145833333333333,
+   "hi": 0.8875,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.8718864360760241,
+   "lo": 0.83297761106724,
+   "hi": 0.9097912558535607,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.32393348064187016,
+   "lo": 0.2693500770380239,
+   "hi": 0.38076545042594956,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.8520833333333333,
+   "lo": 0.8166666666666667,
+   "hi": 0.8875,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.8819206705229606,
+   "lo": 0.8478608897595041,
+   "hi": 0.9149530665644448,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.3121461041653752,
+   "lo": 0.2583557297187388,
+   "hi": 0.3664740112855029,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.8583333333333333,
+   "lo": 0.825,
+   "hi": 0.8916666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.47603588714437495,
+   "lo": 0.40851804240574435,
+   "hi": 0.5451168504550835,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.5007705839696172,
+   "lo": 0.4410403079759382,
+   "hi": 0.5611969387629252,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.8208333333333333,
+   "lo": 0.7854166666666667,
+   "hi": 0.85625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 16,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 16,
+   "metric": "logloss",
+   "value": 0.4739636942695109,
+   "lo": 0.41176215156169776,
+   "hi": 0.5361652369773241,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 16,
+   "metric": "accuracy",
+   "value": 0.8208333333333333,
+   "lo": 0.7854166666666667,
+   "hi": 0.85625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.7056722937079447,
+   "lo": 0.6453900090973806,
+   "hi": 0.7651286025442722,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.6377887563370087,
+   "lo": 0.631743286393456,
+   "hi": 0.6435521887123736,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.8208333333333333,
+   "lo": 0.7875,
+   "hi": 0.8541666666666666,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.893430527682682,
+   "lo": 0.8607332679107139,
+   "hi": 0.9249863729460504,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.30114716738660074,
+   "lo": 0.24449861717415802,
+   "hi": 0.35796026737055253,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.8583333333333333,
+   "lo": 0.8229166666666666,
+   "hi": 0.8916666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.8816255459804038,
+   "lo": 0.8477620853795714,
+   "hi": 0.9140939528993228,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.31456635534461413,
+   "lo": 0.2597804560970845,
+   "hi": 0.3700371731706657,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.8479166666666667,
+   "lo": 0.8145833333333333,
+   "hi": 0.881302083333333,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.8807549285798607,
+   "lo": 0.8454643694631506,
+   "hi": 0.9139584903306849,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.3158098845397779,
+   "lo": 0.2627407395495059,
+   "hi": 0.36982756202299244,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.8416666666666667,
+   "lo": 0.80625,
+   "hi": 0.875,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.882481407153819,
+   "lo": 0.8486917208461552,
+   "hi": 0.9153767038794346,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.311981542752644,
+   "lo": 0.2581252670405989,
+   "hi": 0.3663390673638016,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.8583333333333333,
+   "lo": 0.825,
+   "hi": 0.8916666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.5314012513280605,
+   "lo": 0.46162760184605034,
+   "hi": 0.5988499114447843,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.4818938262527199,
+   "lo": 0.42261256066940345,
+   "hi": 0.5411998609320137,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.8208333333333333,
+   "lo": 0.7854166666666667,
+   "hi": 0.85625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 32,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 32,
+   "metric": "logloss",
+   "value": 0.4739756479899684,
+   "lo": 0.4117608475641354,
+   "hi": 0.5361904484158013,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 32,
+   "metric": "accuracy",
+   "value": 0.8208333333333333,
+   "lo": 0.7854166666666667,
+   "hi": 0.85625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 61,
+   "metric": "auc",
+   "value": 0.6769861881714083,
+   "lo": 0.6144023415968471,
+   "hi": 0.7366321179127865,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 61,
+   "metric": "logloss",
+   "value": 0.6378378401135365,
+   "lo": 0.6322202864643506,
+   "hi": 0.6434438929094627,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "rt",
+   "k": 61,
+   "metric": "accuracy",
+   "value": 0.8354166666666667,
+   "lo": 0.8020833333333334,
+   "hi": 0.86875,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 61,
+   "metric": "auc",
+   "value": 0.896352260653996,
+   "lo": 0.8644149305555555,
+   "hi": 0.9267250712250712,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 61,
+   "metric": "logloss",
+   "value": 0.2971645430354054,
+   "lo": 0.24232094558546594,
+   "hi": 0.3515744763621691,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "k": 61,
+   "metric": "accuracy",
+   "value": 0.85625,
+   "lo": 0.8229166666666666,
+   "hi": 0.8896354166666663,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 61,
+   "metric": "auc",
+   "value": 0.8819501829772164,
+   "lo": 0.846704507961759,
+   "hi": 0.9148016652043004,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 61,
+   "metric": "logloss",
+   "value": 0.31456480206099613,
+   "lo": 0.2589198830340394,
+   "hi": 0.37044746005949736,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "1pl",
+   "k": 61,
+   "metric": "accuracy",
+   "value": 0.84375,
+   "lo": 0.8083333333333333,
+   "hi": 0.8791666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 61,
+   "metric": "auc",
+   "value": 0.8802974855388974,
+   "lo": 0.8452792113324914,
+   "hi": 0.913555765820943,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 61,
+   "metric": "logloss",
+   "value": 0.315635164653223,
+   "lo": 0.2615967083841445,
+   "hi": 0.3701590332114713,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item_person",
+   "k": 61,
+   "metric": "accuracy",
+   "value": 0.8458333333333333,
+   "lo": 0.8104166666666667,
+   "hi": 0.88125,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 61,
+   "metric": "auc",
+   "value": 0.8828208003777595,
+   "lo": 0.8487341744958877,
+   "hi": 0.9156903017049501,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 61,
+   "metric": "logloss",
+   "value": 0.3117507567128399,
+   "lo": 0.2577628802376424,
+   "hi": 0.36609492010355893,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "k": 61,
+   "metric": "accuracy",
+   "value": 0.8583333333333333,
+   "lo": 0.825,
+   "hi": 0.8916666666666667,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 61,
+   "metric": "auc",
+   "value": 0.48949356628497226,
+   "lo": 0.42008236415201705,
+   "hi": 0.5566936725744749,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 61,
+   "metric": "logloss",
+   "value": 0.4845572606635135,
+   "lo": 0.42512886614243584,
+   "hi": 0.544954850616933,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "person",
+   "k": 61,
+   "metric": "accuracy",
+   "value": 0.8208333333333333,
+   "lo": 0.7854166666666667,
+   "hi": 0.85625,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 61,
+   "metric": "auc",
+   "value": 0.5,
+   "lo": 0.5,
+   "hi": 0.5,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 61,
+   "metric": "logloss",
+   "value": 0.4739710675175431,
+   "lo": 0.41176134492934935,
+   "hi": 0.5361807901057368,
+   "n_rows": 480,
+   "ran": true
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "global",
+   "k": 61,
+   "metric": "accuracy",
+   "value": 0.8208333333333333,
+   "lo": 0.7854166666666667,
+   "hi": 0.85625,
+   "n_rows": 480,
+   "ran": true
+  }
+ ],
+ "diffs": [
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 0,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.10743391680249448,
+   "lo": -0.14981289469418224,
+   "hi": -0.06560257703070924
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 0,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.07851311290970242,
+   "lo": -0.11001319803450954,
+   "hi": -0.0438530743803004
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 0,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.09166666666666667,
+   "lo": -0.1479166666666667,
+   "hi": -0.039583333333333415
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 1,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.07567677698249597,
+   "lo": -0.11587754507313566,
+   "hi": -0.03711128469631441
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 1,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.07306100141257366,
+   "lo": -0.10455958256961899,
+   "hi": -0.039295713358848246
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 1,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.0625,
+   "lo": -0.11046875000000005,
+   "hi": -0.012500000000000067
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 2,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.08429593933810497,
+   "lo": -0.12296278799758467,
+   "hi": -0.045883386783344506
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 2,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.07707151101965959,
+   "lo": -0.1080023674181152,
+   "hi": -0.043391188387362965
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 2,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.0625,
+   "lo": -0.11041666666666672,
+   "hi": -0.016666666666666607
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 4,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.10249096449578343,
+   "lo": -0.1492718247568056,
+   "hi": -0.0531626680124586
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 4,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.08588497461531897,
+   "lo": -0.11821349927031746,
+   "hi": -0.049552790266099364
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 4,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.08958333333333335,
+   "lo": -0.1395833333333334,
+   "hi": -0.04166666666666674
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 8,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.12965062717029274,
+   "lo": -0.1762036367595818,
+   "hi": -0.08069040852832736
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 8,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.09281959118019278,
+   "lo": -0.12747635893429943,
+   "hi": -0.05565142857606726
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 8,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.0708333333333333,
+   "lo": -0.11875000000000002,
+   "hi": -0.02499999999999991
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 16,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.11181879384877047,
+   "lo": -0.16187848797640653,
+   "hi": -0.06607746794457053
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 16,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.09542973330447613,
+   "lo": -0.13040153132677354,
+   "hi": -0.05553766117846886
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 16,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.1020833333333333,
+   "lo": -0.15208333333333335,
+   "hi": -0.054166666666666696
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 32,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.0952979944723974,
+   "lo": -0.13839662818383336,
+   "hi": -0.05032109896818499
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 32,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.08770322285560705,
+   "lo": -0.12330846428135106,
+   "hi": -0.047866626098302424
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 32,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.04791666666666661,
+   "lo": -0.09583333333333333,
+   "hi": 0.0
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 64,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.1357805966976119,
+   "lo": -0.18736622061345187,
+   "hi": -0.08290913947163951
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 64,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.09954052395030843,
+   "lo": -0.1347923052632114,
+   "hi": -0.05910383994872989
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 64,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.07708333333333339,
+   "lo": -0.12291666666666667,
+   "hi": -0.027083333333333348
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 100,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.12764864290270006,
+   "lo": -0.1767864077109557,
+   "hi": -0.08236335164153158
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 100,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.09639653765089728,
+   "lo": -0.13175508986500004,
+   "hi": -0.05736152437253778
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 100,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.07916666666666661,
+   "lo": -0.1312500000000001,
+   "hi": -0.027083333333333348
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 0,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.061728515624999925,
+   "lo": -0.11534642883292749,
+   "hi": -0.010555100635366748
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 0,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.058170738174403325,
+   "lo": -0.09774053259195488,
+   "hi": -0.018992305759081136
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 0,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.02499999999999991,
+   "lo": -0.04791666666666672,
+   "hi": -0.002083333333333326
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 1,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.06780273437499995,
+   "lo": -0.11312353282510285,
+   "hi": -0.021648935132064003
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 1,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.0653266887946291,
+   "lo": -0.10380730778292468,
+   "hi": -0.027188740633074263
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 1,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.039583333333333415,
+   "lo": -0.06458333333333333,
+   "hi": -0.014583333333333393
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 2,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.10318359375000008,
+   "lo": -0.15864323596924537,
+   "hi": -0.04656679095560624
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 2,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.06898839682255875,
+   "lo": -0.10639787890603274,
+   "hi": -0.03181183218455171
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 2,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.050000000000000044,
+   "lo": -0.07713541666666672,
+   "hi": -0.022916666666666696
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 4,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.04996093750000008,
+   "lo": -0.10071521594930066,
+   "hi": 0.0021819174570535966
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 4,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.06643079435884369,
+   "lo": -0.10341728156442612,
+   "hi": -0.03020901461141071
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 4,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.03750000000000009,
+   "lo": -0.06666666666666665,
+   "hi": -0.01041666666666663
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 8,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.12613281249999997,
+   "lo": -0.17762463645972884,
+   "hi": -0.0734762489557756
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 8,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.08175321524247459,
+   "lo": -0.12088105570373886,
+   "hi": -0.04521780763707001
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 8,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.033333333333333326,
+   "lo": -0.06666666666666665,
+   "hi": 0.002083333333333326
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 16,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.12285156249999996,
+   "lo": -0.17660576461127453,
+   "hi": -0.06795060318629123
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 16,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.09331981306573578,
+   "lo": -0.13411785831433587,
+   "hi": -0.05424787315255314
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 16,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.054166666666666585,
+   "lo": -0.09375,
+   "hi": -0.018750000000000044
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 32,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.12835937499999994,
+   "lo": -0.1789466619008944,
+   "hi": -0.07581362046332936
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 32,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.09673647410622266,
+   "lo": -0.1390922971677328,
+   "hi": -0.05677908588332531
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 32,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.03749999999999998,
+   "lo": -0.07499999999999996,
+   "hi": 0.0
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 64,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.1687109375,
+   "lo": -0.227902610392497,
+   "hi": -0.10878864967367143
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 64,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.10094493233499813,
+   "lo": -0.14413570641880163,
+   "hi": -0.06138698194101556
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 64,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.05624999999999991,
+   "lo": -0.09583333333333333,
+   "hi": -0.018750000000000044
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 128,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.12033203124999992,
+   "lo": -0.1790448638857338,
+   "hi": -0.05905076700568705
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 128,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.09898327607520241,
+   "lo": -0.14214603846682872,
+   "hi": -0.05861562857202746
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 128,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.06458333333333333,
+   "lo": -0.11041666666666661,
+   "hi": -0.02083333333333326
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 160,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.18080078125,
+   "lo": -0.23673657620572816,
+   "hi": -0.1239269200552403
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 160,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.10109452650663842,
+   "lo": -0.14549984754672005,
+   "hi": -0.06035125162514208
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 160,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.06666666666666665,
+   "lo": -0.11041666666666661,
+   "hi": -0.027083333333333348
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 0,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.08958505489316493,
+   "lo": -0.14134970873409577,
+   "hi": -0.04411769618933429
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 0,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.3195797280460724,
+   "lo": -0.36671859192521505,
+   "hi": -0.2715492391505838
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 0,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.018749999999999933,
+   "lo": -0.04375000000000007,
+   "hi": 0.004166666666666652
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 1,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.12820210128674303,
+   "lo": -0.1721291271579052,
+   "hi": -0.08524901437847862
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 1,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.3148778845700823,
+   "lo": -0.3649554975513893,
+   "hi": -0.26480183043481903
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 1,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.027083333333333237,
+   "lo": -0.05624999999999991,
+   "hi": 0.002083333333333326
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 2,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.08346122063510797,
+   "lo": -0.13089223887198911,
+   "hi": -0.03976625870889564
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 2,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.31083934822483605,
+   "lo": -0.36295515399165096,
+   "hi": -0.2576967183411361
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 2,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.02083333333333326,
+   "lo": -0.04999999999999993,
+   "hi": 0.008333333333333304
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 4,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.1459981112029276,
+   "lo": -0.19793947717277327,
+   "hi": -0.09579687497868211
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 4,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.3123313876043485,
+   "lo": -0.3679088091410057,
+   "hi": -0.25667445949463846
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 4,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.027083333333333348,
+   "lo": -0.054166666666666585,
+   "hi": 0.0
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 8,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.09892574666509268,
+   "lo": -0.13983496704804438,
+   "hi": -0.05909497725498648
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 8,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.3118050671564802,
+   "lo": -0.3679875955099429,
+   "hi": -0.25429223833075376
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 8,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.04791666666666661,
+   "lo": -0.07708333333333328,
+   "hi": -0.020781250000000213
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 16,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.1441388265848188,
+   "lo": -0.19156928868186182,
+   "hi": -0.0988957642757617
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 16,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.3265905040827677,
+   "lo": -0.38017760595535566,
+   "hi": -0.27258737224451485
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 16,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.018749999999999933,
+   "lo": -0.050000000000000044,
+   "hi": 0.014583333333333282
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 32,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.18775823397473734,
+   "lo": -0.24009560002007102,
+   "hi": -0.13621242532070157
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 32,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.33664158895040797,
+   "lo": -0.3878862273056277,
+   "hi": -0.2837839896969694
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 32,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.03749999999999998,
+   "lo": -0.06458333333333333,
+   "hi": -0.008333333333333304
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 61,
+   "metric": "auc",
+   "comparator": "2pl",
+   "value": -0.21936607248258766,
+   "lo": -0.2786603021192294,
+   "hi": -0.16274222411118672
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 61,
+   "metric": "logloss",
+   "comparator": "2pl",
+   "value": -0.3406732970781311,
+   "lo": -0.39277000280949526,
+   "hi": -0.28991395016040045
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 61,
+   "metric": "accuracy",
+   "comparator": "2pl",
+   "value": -0.02083333333333326,
+   "lo": -0.054166666666666696,
+   "hi": 0.012500000000000067
+  }
+ ],
+ "subset_check": [
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "metric": "auc",
+   "subset_value": 0.7697540925519099,
+   "all_value": 0.78382,
+   "all_lo": 0.777118,
+   "all_hi": 0.790517,
+   "all_rows": 19340,
+   "seed_min": 0.78382,
+   "seed_max": 0.79455,
+   "seeds": 5
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "metric": "logloss",
+   "subset_value": 0.5621589814655629,
+   "all_value": 0.550582,
+   "all_lo": 0.543174,
+   "all_hi": 0.558067,
+   "all_rows": 19340,
+   "seed_min": 0.540257,
+   "seed_max": 0.550582,
+   "seeds": 5
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "2pl",
+   "metric": "accuracy",
+   "subset_value": 0.7,
+   "all_value": 0.713909,
+   "all_lo": 0.707238,
+   "all_hi": 0.720786,
+   "all_rows": 19340,
+   "seed_min": 0.712461,
+   "seed_max": 0.720941,
+   "seeds": 5
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "metric": "auc",
+   "subset_value": 0.7413542626319892,
+   "all_value": 0.75349,
+   "all_lo": 0.746383,
+   "all_hi": 0.760741,
+   "all_rows": 19340,
+   "seed_min": 0.75349,
+   "seed_max": 0.760614,
+   "seeds": 5
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "metric": "logloss",
+   "subset_value": 0.5870979543215628,
+   "all_value": 0.577592,
+   "all_lo": 0.570976,
+   "all_hi": 0.584638,
+   "all_rows": 19340,
+   "seed_min": 0.572345,
+   "seed_max": 0.578784,
+   "seeds": 5
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "method": "item",
+   "metric": "accuracy",
+   "subset_value": 0.6833333333333333,
+   "all_value": 0.688004,
+   "all_lo": 0.680972,
+   "all_hi": 0.694676,
+   "all_rows": 19340,
+   "seed_min": 0.687332,
+   "seed_max": 0.693071,
+   "seeds": 5
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "metric": "auc",
+   "subset_value": 0.73705078125,
+   "all_value": 0.753578,
+   "all_lo": 0.741104,
+   "all_hi": 0.76401,
+   "all_rows": 9820,
+   "seed_min": 0.753578,
+   "seed_max": 0.757477,
+   "seeds": 5
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "metric": "logloss",
+   "subset_value": 0.5535293198222211,
+   "all_value": 0.507402,
+   "all_lo": 0.495147,
+   "all_hi": 0.519826,
+   "all_rows": 9820,
+   "seed_min": 0.496579,
+   "seed_max": 0.507402,
+   "seeds": 5
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "2pl",
+   "metric": "accuracy",
+   "subset_value": 0.7333333333333333,
+   "all_value": 0.753971,
+   "all_lo": 0.743887,
+   "all_hi": 0.763852,
+   "all_rows": 9820,
+   "seed_min": 0.748473,
+   "seed_max": 0.760489,
+   "seeds": 5
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "metric": "auc",
+   "subset_value": 0.689931640625,
+   "all_value": 0.712362,
+   "all_lo": 0.700296,
+   "all_hi": 0.723188,
+   "all_rows": 9820,
+   "seed_min": 0.712362,
+   "seed_max": 0.722061,
+   "seeds": 5
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "metric": "logloss",
+   "subset_value": 0.5893012511453681,
+   "all_value": 0.532593,
+   "all_lo": 0.520032,
+   "all_hi": 0.54638,
+   "all_rows": 9820,
+   "seed_min": 0.522709,
+   "seed_max": 0.532593,
+   "seeds": 5
+  },
+  {
+   "table": "credentialform_lnirt",
+   "method": "item",
+   "metric": "accuracy",
+   "subset_value": 0.6979166666666666,
+   "all_value": 0.741548,
+   "all_lo": 0.729939,
+   "all_hi": 0.752953,
+   "all_rows": 9820,
+   "seed_min": 0.741446,
+   "seed_max": 0.747963,
+   "seeds": 5
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "metric": "auc",
+   "subset_value": 0.896352260653996,
+   "all_value": 0.902008,
+   "all_lo": 0.897162,
+   "all_hi": 0.90674,
+   "all_rows": 33900,
+   "seed_min": 0.898332,
+   "seed_max": 0.902909,
+   "seeds": 5
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "metric": "logloss",
+   "subset_value": 0.2971645430354054,
+   "all_value": 0.258102,
+   "all_lo": 0.251292,
+   "all_hi": 0.265175,
+   "all_rows": 33900,
+   "seed_min": 0.257168,
+   "seed_max": 0.265935,
+   "seeds": 5
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "2pl",
+   "metric": "accuracy",
+   "subset_value": 0.85625,
+   "all_value": 0.883186,
+   "all_lo": 0.879262,
+   "all_hi": 0.886874,
+   "all_rows": 33900,
+   "seed_min": 0.877817,
+   "seed_max": 0.883422,
+   "seeds": 5
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "metric": "auc",
+   "subset_value": 0.8828208003777595,
+   "all_value": 0.883648,
+   "all_lo": 0.877462,
+   "all_hi": 0.889489,
+   "all_rows": 33900,
+   "seed_min": 0.876003,
+   "seed_max": 0.883648,
+   "seeds": 5
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "metric": "logloss",
+   "subset_value": 0.3117507567128399,
+   "all_value": 0.275668,
+   "all_lo": 0.268573,
+   "all_hi": 0.283675,
+   "all_rows": 33900,
+   "seed_min": 0.275668,
+   "seed_max": 0.287385,
+   "seeds": 5
+  },
+  {
+   "table": "condon_2025_caq",
+   "method": "item",
+   "metric": "accuracy",
+   "subset_value": 0.8583333333333333,
+   "all_value": 0.878142,
+   "all_lo": 0.874277,
+   "all_hi": 0.881799,
+   "all_rows": 33900,
+   "seed_min": 0.872301,
+   "seed_max": 0.878643,
+   "seeds": 5
+  }
+ ],
+ "ablations": [
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 100,
+   "setting": "context 1,024",
+   "suffix": "_ctx1024",
+   "auc": {
+    "value": 0.6495287364467437,
+    "lo": 0.602098723661369,
+    "hi": 0.6940730980027188
+   },
+   "logloss": {
+    "value": 0.6543755276918358,
+    "lo": 0.6407500417385547,
+    "hi": 0.6689933774378048
+   },
+   "accuracy": {
+    "value": 0.6270833333333333,
+    "lo": 0.5854166666666667,
+    "hi": 0.66875
+   },
+   "eval_s": 302.2
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 100,
+   "setting": "context 2,048 (main run)",
+   "suffix": "",
+   "auc": {
+    "value": 0.6421054496492098,
+    "lo": 0.5933407259433433,
+    "hi": 0.6856533523493615
+   },
+   "logloss": {
+    "value": 0.6585555191164602,
+    "lo": 0.6456510546098403,
+    "hi": 0.6713096255154548
+   },
+   "accuracy": {
+    "value": 0.6208333333333333,
+    "lo": 0.5770833333333333,
+    "hi": 0.6666666666666666
+   },
+   "eval_s": 401.4
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 100,
+   "setting": "context 4,096",
+   "suffix": "_ctx4096",
+   "auc": {
+    "value": 0.625,
+    "lo": 0.57745452961968,
+    "hi": 0.6710281329050694
+   },
+   "logloss": {
+    "value": 0.6701193726744191,
+    "lo": 0.6561583993670561,
+    "hi": 0.6845562087469228
+   },
+   "accuracy": {
+    "value": 0.5895833333333333,
+    "lo": 0.5458333333333333,
+    "hi": 0.6333333333333333
+   },
+   "eval_s": 922.1
+  },
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 100,
+   "setting": "prefer_latest off",
+   "suffix": "_random",
+   "auc": {
+    "value": 0.6619126922259231,
+    "lo": 0.6121629810783559,
+    "hi": 0.7107554596219446
+   },
+   "logloss": {
+    "value": 0.657181182675273,
+    "lo": 0.6424122566214171,
+    "hi": 0.671856471902363
+   },
+   "accuracy": {
+    "value": 0.63125,
+    "lo": 0.5874479166666667,
+    "hi": 0.675
+   },
+   "eval_s": 839.1
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 160,
+   "setting": "context 1,024",
+   "suffix": "_ctx1024",
+   "auc": {
+    "value": 0.56466796875,
+    "lo": 0.5071422231964401,
+    "hi": 0.6179549711263556
+   },
+   "logloss": {
+    "value": 0.6547609689968639,
+    "lo": 0.6418337198388622,
+    "hi": 0.6680535396696681
+   },
+   "accuracy": {
+    "value": 0.6666666666666666,
+    "lo": 0.6166666666666667,
+    "hi": 0.7145833333333333
+   },
+   "eval_s": 288.5
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 160,
+   "setting": "context 2,048 (main run)",
+   "suffix": "",
+   "auc": {
+    "value": 0.55625,
+    "lo": 0.4986727964550783,
+    "hi": 0.6100516911573309
+   },
+   "logloss": {
+    "value": 0.6546238463288595,
+    "lo": 0.6420869269560636,
+    "hi": 0.667867706432088
+   },
+   "accuracy": {
+    "value": 0.6666666666666666,
+    "lo": 0.61875,
+    "hi": 0.7125
+   },
+   "eval_s": 350.9
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 160,
+   "setting": "context 4,096",
+   "suffix": "_ctx4096",
+   "auc": {
+    "value": 0.55349609375,
+    "lo": 0.4961931013852266,
+    "hi": 0.6128849298545102
+   },
+   "logloss": {
+    "value": 0.6533862651264446,
+    "lo": 0.6394829033090618,
+    "hi": 0.6679289853120779
+   },
+   "accuracy": {
+    "value": 0.6666666666666666,
+    "lo": 0.6166666666666667,
+    "hi": 0.7145833333333333
+   },
+   "eval_s": 1100.5
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 61,
+   "setting": "context 1,024",
+   "suffix": "_ctx1024",
+   "auc": {
+    "value": 0.6955347656711132,
+    "lo": 0.634362691585687,
+    "hi": 0.7544008240847047
+   },
+   "logloss": {
+    "value": 0.6291754346997699,
+    "lo": 0.6229313558326397,
+    "hi": 0.6355535743964513
+   },
+   "accuracy": {
+    "value": 0.8291666666666667,
+    "lo": 0.7978645833333334,
+    "hi": 0.8604166666666667
+   },
+   "eval_s": 276.5
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 61,
+   "setting": "context 2,048 (main run)",
+   "suffix": "",
+   "auc": {
+    "value": 0.6769861881714083,
+    "lo": 0.6144023415968471,
+    "hi": 0.7366321179127865
+   },
+   "logloss": {
+    "value": 0.6378378401135365,
+    "lo": 0.6322202864643506,
+    "hi": 0.6434438929094627
+   },
+   "accuracy": {
+    "value": 0.8354166666666667,
+    "lo": 0.8020833333333334,
+    "hi": 0.86875
+   },
+   "eval_s": 311.3
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 61,
+   "setting": "context 4,096",
+   "suffix": "_ctx4096",
+   "auc": {
+    "value": 0.7167099515995751,
+    "lo": 0.661583255264468,
+    "hi": 0.7723980572601342
+   },
+   "logloss": {
+    "value": 0.6464421730684405,
+    "lo": 0.6417103715596192,
+    "hi": 0.6511819324371665
+   },
+   "accuracy": {
+    "value": 0.8208333333333333,
+    "lo": 0.7875,
+    "hi": 0.8541666666666666
+   },
+   "eval_s": 1055.4
+  }
+ ],
+ "rt_change": [
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k_from": 0,
+   "k_to": 100,
+   "metric": "auc",
+   "from": 0.6335305789809369,
+   "to": 0.6421054496492098,
+   "change": 0.008574870668272894,
+   "lo": -0.049034487107572716,
+   "hi": 0.06489013767706078
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k_from": 0,
+   "k_to": 160,
+   "metric": "auc",
+   "from": 0.6262890625,
+   "to": 0.55625,
+   "change": -0.07003906250000003,
+   "lo": -0.13619535192054325,
+   "hi": -0.004797389735729025
+  },
+  {
+   "table": "condon_2025_caq",
+   "k_from": 0,
+   "k_to": 61,
+   "metric": "auc",
+   "from": 0.7931029394404439,
+   "to": 0.6769861881714083,
+   "change": -0.11611675126903553,
+   "lo": -0.18350541503558465,
+   "hi": -0.047690936358234966
+  }
+ ],
+ "calibration": [
+  {
+   "table": "borges_brazil_residency_2024_cbt",
+   "k": 100,
+   "share_1": 0.5708333333333333,
+   "rt_mean": 0.5564365041666667,
+   "rt_sd": 0.059360953519315376,
+   "twopl_mean": 0.5809299916666666,
+   "twopl_sd": 0.24260190332380732
+  },
+  {
+   "table": "credentialform_lnirt",
+   "k": 160,
+   "share_1": 0.6666666666666666,
+   "rt_mean": 0.5655920979166666,
+   "rt_sd": 0.02152212526750224,
+   "twopl_mean": 0.7014165812500001,
+   "twopl_sd": 0.19082692533791556
+  },
+  {
+   "table": "condon_2025_caq",
+   "k": 61,
+   "share_1": 0.17916666666666667,
+   "rt_mean": 0.46183336875,
+   "rt_sd": 0.023038842838557044,
+   "twopl_mean": 0.16026947083333332,
+   "twopl_sd": 0.22291888693566989
+  }
+ ],
+ "prior_sensitivity_max_auc_change": {
+  "1pl": 0.00318699999999994,
+  "2pl": 0.015789000000000053
+ },
+ "checks": {
+  "leakage_check": {
+   "k": 8,
+   "n_rows": 96,
+   "ctx": 2048,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6",
+   "tables": {
+    "borges_brazil_residency_2024_cbt": {
+     "max_abs_diff_vs_true": 0.0,
+     "max_abs_diff_vs_permuted": 0.0
+    },
+    "credentialform_lnirt": {
+     "max_abs_diff_vs_true": 0.0,
+     "max_abs_diff_vs_permuted": 0.0
+    },
+    "condon_2025_caq": {
+     "max_abs_diff_vs_true": 0.0,
+     "max_abs_diff_vs_permuted": 0.0
+    }
+   },
+   "max_abs_diff": 0.0
+  },
+  "bf16_check": {
+   "rows": 32,
+   "ctx": 1024,
+   "table": "condon_2025_caq",
+   "k": 8,
+   "seconds": {
+    "fp32": 8.7,
+    "bf16": 136.3
+   },
+   "max_abs_diff": 0.0013506073397151486,
+   "mean_abs_diff": 0.0003363675844550943,
+   "note": "both runs use the plain-attention patch; the GPU flex_attention path was not run"
+  },
+  "label_sensitivity": {
+   "k": 8,
+   "n_rows": 96,
+   "ctx": 2048,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6",
+   "tables": {
+    "borges_brazil_residency_2024_cbt": {
+     "share_1": 0.5729166666666666,
+     "auc_placeholder": 0.6039911308203991,
+     "auc_flipped": 0.37915742793791574,
+     "mean_placeholder": 0.5465145104166668,
+     "mean_flipped": 0.5322416041666665
+    },
+    "credentialform_lnirt": {
+     "share_1": 0.6041666666666666,
+     "auc_placeholder": 0.6016333938294011,
+     "auc_flipped": 0.3688747731397459,
+     "mean_placeholder": 0.5573692812500001,
+     "mean_flipped": 0.4907216354166666
+    },
+    "condon_2025_caq": {
+     "share_1": 0.20833333333333334,
+     "auc_placeholder": 0.8605263157894737,
+     "auc_flipped": 0.15197368421052632,
+     "mean_placeholder": 0.46237784374999996,
+     "mean_flipped": 0.552828125
+    }
+   }
+  },
+  "pytest": {
+   "passed": 39,
+   "failed": 0,
+   "line": "39 passed"
+  }
+ },
+ "rt_cells": {
+  "borges_k0": {
+   "eval_s": 370.6,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "borges_k1": {
+   "eval_s": 325.4,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "borges_k2": {
+   "eval_s": 497.9,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "borges_k4": {
+   "eval_s": 961.4,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "borges_k8": {
+   "eval_s": 361.6,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "borges_k16": {
+   "eval_s": 535.2,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "borges_k32": {
+   "eval_s": 409.8,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "borges_k64": {
+   "eval_s": 536.7,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "borges_k100": {
+   "eval_s": 401.4,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "credentialform_k0": {
+   "eval_s": 385.2,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "credentialform_k1": {
+   "eval_s": 583.0,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "credentialform_k2": {
+   "eval_s": 619.9,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "credentialform_k4": {
+   "eval_s": 560.5,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "credentialform_k8": {
+   "eval_s": 439.4,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "credentialform_k16": {
+   "eval_s": 535.4,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "credentialform_k32": {
+   "eval_s": 454.0,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "credentialform_k64": {
+   "eval_s": 333.3,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "credentialform_k128": {
+   "eval_s": 326.0,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "credentialform_k160": {
+   "eval_s": 350.9,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "condon_k0": {
+   "eval_s": 328.2,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "condon_k1": {
+   "eval_s": 302.7,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "condon_k2": {
+   "eval_s": 287.5,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "condon_k4": {
+   "eval_s": 306.3,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "condon_k8": {
+   "eval_s": 314.0,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "condon_k16": {
+   "eval_s": 290.1,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "condon_k32": {
+   "eval_s": 310.8,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  },
+  "condon_k61": {
+   "eval_s": 311.3,
+   "rows": 480,
+   "revision": "4ee4c583895304cb3529120bf86fc9e04711b4b6"
+  }
+ },
+ "sentences": {
+  "result": "With each person's full history, RT-J's AUC is lower than the 2PL model's on all three tables, by 0.128 to 0.219.",
+  "context": "RT-J ran zero-shot with a context of 2,048 cells on a CPU, a quarter of the paper's default context of 8,192 cells; held-out responses were never in its input.",
+  "trend": "On all three tables the paired 95% interval of RT-J minus 2PL in AUC lies below zero both with no history and with the full history.",
+  "rt_change": "RT-J's own AUC from no history to the full history: residency exam 0.634 to 0.642 (does not change clearly; paired interval of the change [\u22120.049, 0.065]); credentialing exam 0.626 to 0.556 (falls; paired interval of the change [\u22120.136, \u22120.005]); creative achievement 0.793 to 0.677 (falls; paired interval of the change [\u22120.184, \u22120.048]).",
+  "rt_change_short": "From no history to the full history, RT-J's own AUC does not change clearly on residency exam (0.634 to 0.642); it falls on credentialing exam (0.626 to 0.556) and creative achievement (0.793 to 0.677) (paired 95% intervals of the change).",
+  "calibration": "RT-J's predicted probabilities vary far less than the 2PL's (standard deviation at the full history, RT-J against 2PL: residency exam 0.059 against 0.243; credentialing exam 0.022 against 0.191; creative achievement 0.023 against 0.223). RT-J's mean probability against the share of 1s: residency exam 0.556 against 57.1%; credentialing exam 0.566 against 66.7%; creative achievement 0.462 against 17.9%.",
+  "calibration_short": "RT-J's probabilities vary little (standard deviation 0.022 to 0.059, against 0.191 to 0.243 for the 2PL); on creative achievement they average 0.462 while 17.9% of the held-out responses are 1.",
+  "context_ablation": "A context of 4,096 cells gave a higher AUC than 2,048 on 1 of 3 tables (RT-J's AUC at the full history with contexts of 1,024, 2,048 and 4,096 cells: residency exam 0.650, 0.642, 0.625; credentialing exam 0.565, 0.556, 0.553; creative achievement 0.696, 0.677, 0.717).",
+  "label_sensitivity": "With every training and validation label flipped (96 rows per table, k = 8), RT-J's AUC falls on every table (residency exam 0.604 to 0.379; credentialing exam 0.602 to 0.369; creative achievement 0.861 to 0.152), so it does read the labelled history.",
+  "status": "All 27 cells ran"
+ }
+}

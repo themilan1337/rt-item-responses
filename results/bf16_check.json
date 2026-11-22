@@ -1,0 +1,13 @@
+{
+ "rows": 32,
+ "ctx": 1024,
+ "table": "condon_2025_caq",
+ "k": 8,
+ "seconds": {
+  "fp32": 8.7,
+  "bf16": 136.3
+ },
+ "max_abs_diff": 0.0013506073397151486,
+ "mean_abs_diff": 0.0003363675844550943,
+ "note": "both runs use the plain-attention patch; the GPU flex_attention path was not run"
+}

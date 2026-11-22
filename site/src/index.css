@@ -1,0 +1,334 @@
+/* Design tokens and base styles. One source of truth: change a token here, not in a component.
+   Interface colour is white and greys in light mode and zinc in dark mode; hue appears only where it carries data.
+   Components get no outline (--border is transparent); the keyboard focus outline stays. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource-variable/inter/opsz-italic.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+/* Formulas are typeset at build time by vite-plugin-katex.ts; KaTeX's CSS is imported in src/mount.tsx (as its own
+   module, so the plugin can trim its fonts to woff2). */
+
+/* Dark mode follows data-theme on <html>; public/theme-init.js sets it before first paint. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme inline {
+  /* Inter for reading and interface; Plus Jakarta Sans for headlines. Plus Jakarta Sans has no Cyrillic at all,
+     so the heading stack continues with Inter: a Russian or Kazakh headline is set in Inter, never a system face. */
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-heading: var(--heading-face);
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Type scale: the classic scale (Bringhurst), retuned for Inter's large x-height. */
+  --text-xs: 0.75rem;     --text-xs--line-height: 1.45;  /* 12: fine print */
+  --text-sm: 0.875rem;    --text-sm--line-height: 1.5;   /* 14: captions, UI small */
+  --text-base: 1rem;      --text-base--line-height: 1.6; /* 16: UI */
+  --text-lg: 1.0625rem;   --text-lg--line-height: 1.7;   /* 17: reading text (Inter reads large) */
+  --text-xl: 1.25rem;     --text-xl--line-height: 1.55;  /* 20: lede */
+  --text-2xl: 1.5rem;     --text-2xl--line-height: 1.25; /* 24: h2 */
+  --text-3xl: 1.875rem;   --text-3xl--line-height: 1.15; /* 30: h1 on phones */
+  --text-4xl: 2.25rem;    --text-4xl--line-height: 1.1;  /* 36: h1 */
+  --text-5xl: 3rem;       --text-5xl--line-height: 1.05; /* 48: h1 from 1024 px */
+  --text-6xl: 3.75rem;    --text-6xl--line-height: 1.02; /* 60: h1 from 1280 px, the title block only */
+
+  /* Radius follows hierarchy, not one value for everything. */
+  --radius-xs: 2px;   /* inline chips, kbd, footnote marks */
+  --radius-sm: 4px;   /* chart bar ends, small badges */
+  --radius-md: 8px;   /* controls: buttons, segments, tabs */
+  --radius-lg: 12px;  /* panels: widgets, callouts, the tray */
+  --radius-xl: 18px;  /* the outer sheet (title block, instrument) */
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--foreground);
+  --color-ink-2: var(--muted-foreground);
+  --color-ink-3: var(--ink-3);
+  --color-tick: var(--tick);
+  --color-link: var(--link);
+  --color-highlight: var(--highlight);
+  --color-band: var(--band);
+  --color-tray: var(--tray);
+  --color-zebra: var(--zebra);
+  --color-note: var(--note);
+  --color-caution-wash: var(--caution-wash);
+  --color-caution-ink: var(--caution-ink);
+  --color-removed-wash: var(--removed-wash);
+  --color-removed-ink: var(--removed-ink);
+  --color-added-wash: var(--added-wash);
+  --color-added-ink: var(--added-ink);
+
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+  --color-good: var(--good);
+  --color-warning: var(--warning);
+  --color-critical: var(--critical);
+
+  --ease-out-kit: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light: white paper, greys only. Contrast pairs are checked by tools/check_contrast.mjs;
+   the chart palette. */
+:root {
+  color-scheme: light;
+  --heading-face: "Plus Jakarta Sans Variable", "Inter Variable", "Inter", system-ui, sans-serif;
+  --background: #ffffff;   /* paper */
+  --card: #ffffff;         /* sheet: floats on the paper by its shadow */
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --foreground: #171717;   /* ink (neutral-900) */
+  --muted-foreground: #525252; /* ink-2 (neutral-600) */
+  --ink-3: #6b6b6b;        /* captions, axis labels: >= 4.5:1 on every light surface */
+  --tick: #a3a3a3;         /* slider ticks, graphic only (neutral-400) */
+  --muted: #f5f5f5;        /* neutral-100 */
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --accent: #efefef;       /* hover wash */
+  --accent-foreground: #171717;
+  --primary: #171717;      /* selected states, slider thumb, tab rule: ink */
+  --primary-foreground: #ffffff;
+  --link: #171717;         /* links are ink, underlined */
+  --destructive: #a3322b;
+  --border: transparent;   /* no borders: see the header of this file */
+  --input: transparent;
+  --ring: #171717;         /* keyboard focus outline */
+  --band: #f7f7f7;         /* the title block's label column: the notebook margin, as tone */
+  --tray: #f4f4f4;         /* recessed control tray inside a sheet */
+  --zebra: #f7f7f7;        /* alternate table rows instead of row rules */
+  --note: #f5f5f5;         /* note callout wash */
+  --highlight: #f6ecc3;    /* the marker for one key finding: quiet butter */
+  --caution-wash: #f9f5ea; /* caution callout wash, warm so it agrees with its icon */
+  --caution-ink: #8a6400;  /* caution icon, >= 3:1 on the wash */
+  --removed-wash: #f8f0ef; --removed-ink: #9a3a33; /* diff: a replaced row (wash) and its mark */
+  --added-wash: #eff4ee;   --added-ink: #3f6b3a;   /* diff: its replacement */
+  --dot: #e2e2e2;          /* graph-paper dots */
+  --sheet-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 24px -8px rgb(0 0 0 / 0.08), 0 32px 64px -32px rgb(0 0 0 / 0.12);
+  --tray-shadow: inset 0 1px 2px rgb(0 0 0 / 0.04);
+  --float-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -8px rgb(0 0 0 / 0.18);
+
+  /* Chart palette: ink, then two muted hues (validated on #ffffff). */
+  --series-1: #262626; --series-2: #934a8b; --series-3: #5f7d32;
+  --chart-grid: #ededed;
+  --chart-axis: #c4c4c4;
+  /* Status: the calm state is neutral; hue only where something needs attention, always with a word. */
+  --good: #a3a3a3; --warning: #b98a2e; --critical: #a3322b;
+}
+
+/* Dark: Tailwind zinc. Chosen, not inverted: every step is checked on its own surface. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #09090b;   /* zinc-950 */
+  --card: #18181b;         /* zinc-900 */
+  --card-foreground: #f4f4f5;
+  --popover: #27272a;      /* zinc-800 */
+  --popover-foreground: #f4f4f5;
+  --foreground: #f4f4f5;   /* zinc-100 */
+  --muted-foreground: #a1a1aa; /* zinc-400 */
+  --ink-3: #8f8f99;
+  --tick: #52525b;         /* zinc-600 */
+  --muted: #27272a;        /* zinc-800 */
+  --secondary: #27272a;
+  --secondary-foreground: #f4f4f5;
+  --accent: #27272a;
+  --accent-foreground: #f4f4f5;
+  --primary: #f4f4f5;
+  --primary-foreground: #18181b;
+  --link: #f4f4f5;
+  --destructive: #e8857c;
+  --border: transparent;
+  --input: transparent;
+  --ring: #e4e4e7;         /* zinc-200 */
+  --band: #1f1f23;
+  --tray: #111113;
+  --zebra: #1f1f23;
+  --note: #222226;
+  --highlight: rgb(234 196 74 / 0.22);
+  --caution-wash: #24211a;
+  --caution-ink: #d9ad4f;
+  --removed-wash: #2a1b1b; --removed-ink: #e0867d;
+  --added-wash: #1b241b;   --added-ink: #93b98c;
+  --dot: #1f1f23;
+  --sheet-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5), 0 24px 48px -24px rgb(0 0 0 / 0.8);
+  --tray-shadow: inset 0 1px 2px rgb(0 0 0 / 0.5);
+  --float-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 32px -8px rgb(0 0 0 / 0.7);
+
+  /* Same three slots stepped for the dark surface, validated on #18181b. */
+  --series-1: #e4e4e7; --series-2: #b26fa9; --series-3: #86a054;
+  --chart-grid: #27272a;
+  --chart-axis: #3f3f46;
+  --good: #52525b; --warning: #d1a04a; --critical: #e0776d;
+}
+
+/* Cyrillic headlines: Plus Jakarta Sans has no Cyrillic, so pages or blocks in Russian or Kazakh set their
+   headings wholly in Inter rather than mixing two faces in one line. */
+:lang(ru), :lang(kk) { --heading-face: "Inter Variable", "Inter", system-ui, sans-serif; }
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    @apply font-sans antialiased;
+    /* Inter's defaults (kerning, ligatures, contextual alternates); tabular figures are set per element with .nums. */
+    font-feature-settings: "kern", "liga", "calt";
+    text-size-adjust: 100%;
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100dvh;
+  }
+  h1, h2 {
+    font-family: var(--font-heading);
+    /* Plus Jakarta Sans has a narrow space; with the tight tracking of headlines the words would run together. */
+    word-spacing: 0.08em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  a {
+    color: var(--link);
+    text-decoration-line: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+  ::selection {
+    background: var(--highlight);
+  }
+}
+
+@layer components {
+  /* Reading column. Inter at 17 px with generous leading and a measure under 70 characters. */
+  .prose-kit {
+    @apply font-sans text-lg text-foreground;
+    max-width: 68ch;
+  }
+  .prose-kit > * + * { margin-top: 1em; }
+  .prose-kit h2 {
+    @apply text-2xl font-bold tracking-[-0.025em];
+    margin-top: 2.5em;
+    scroll-margin-top: 1.5rem;
+  }
+  .prose-kit h3 {
+    @apply text-base font-semibold;
+    margin-top: 1.75em;
+  }
+  .prose-kit h2 + *, .prose-kit h3 + * { margin-top: 0.6em; }
+  .prose-kit ul { list-style: disc; padding-left: 1.25em; }
+  .prose-kit ol { list-style: decimal; padding-left: 1.25em; }
+  .prose-kit li + li { margin-top: 0.35em; }
+  .prose-kit code { @apply font-mono text-[0.88em]; }
+
+  /* Section heading outside .prose-kit (Explore, Notes): the same face and size as .prose-kit h2. */
+  .h2-kit {
+    @apply text-2xl font-bold tracking-[-0.025em];
+    font-family: var(--font-heading);
+  }
+
+  /* Steady digits wherever numbers sit in columns or change in place. */
+  .nums { font-variant-numeric: tabular-nums lining-nums; }
+
+  /* Depth by hierarchy: a sheet floats on the paper; a tray is pressed into a sheet; popovers float highest. */
+  .shadow-sheet { box-shadow: var(--sheet-shadow); }
+  .shadow-tray { box-shadow: var(--tray-shadow); }
+  .shadow-float { box-shadow: var(--float-shadow); }
+
+  /* Graph-paper dot grid: the one quiet background the kit allows. */
+  .bg-dots {
+    background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+    background-size: 16px 16px;
+    background-position: -8px -8px;
+  }
+  /* The dot grid dissolves into the paper instead of ending on a hard line. */
+  .bg-dots-fade {
+    mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  }
+}
+
+/* KaTeX (Formula). Outside any layer on purpose: KaTeX's own stylesheet is unlayered, and layered rules lose to
+   it whatever their specificity. Inline formulas a step below KaTeX's 1.21em so they sit with Inter's x-height;
+   display formulas are centred as in a paper, with the column's own spacing, and scroll sideways on a phone. */
+.kit-math { white-space: nowrap; } /* an inline formula never breaks across lines */
+.kit-math .katex { font-size: 1.1em; }
+.kit-math-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.15em; }
+.kit-math-display .katex-display { margin: 0; }
+.kit-math-display .katex-display > .katex { font-size: 1.15em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: the page becomes a document. Light tokens, no controls, every tab panel shown. */
+@media print {
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --background: #ffffff; --card: #ffffff; --foreground: #000000; --card-foreground: #000000;
+    --muted-foreground: #333333; --ink-3: #444444; --link: #000000; --tick: #a3a3a3;
+    --highlight: #f6ecc3; --note: #f5f5f5; --caution-wash: #f9f5ea; --caution-ink: #8a6400; --dot: transparent;
+    --muted: #f5f5f5; --secondary: #f5f5f5; --accent: #efefef; --popover: #ffffff;
+    --primary: #171717; --primary-foreground: #ffffff; --ring: #171717;
+    --accent-foreground: #000000; --secondary-foreground: #000000; --popover-foreground: #000000;
+    --band: #f7f7f7; --tray: #ffffff; --zebra: #f5f5f5;
+    --removed-wash: #f8f0ef; --removed-ink: #9a3a33; --added-wash: #eff4ee; --added-ink: #3f6b3a;
+    --series-1: #262626; --series-2: #934a8b; --series-3: #5f7d32;
+    --chart-grid: #e5e5e5; --chart-axis: #a3a3a3;
+    --good: #a3a3a3; --warning: #b98a2e; --critical: #a3322b;
+    --heading-face: "Plus Jakarta Sans Variable", "Inter Variable", "Inter", sans-serif;
+  }
+  :root:lang(ru), :root:lang(kk) { --heading-face: "Inter Variable", "Inter", sans-serif; }
+  @page { size: A4; margin: 18mm 16mm 20mm; }
+  html { font-size: 10pt; }
+  body { background: #fff; min-height: 0; }
+  .print-hide { display: none !important; }
+  .print-show { display: block !important; }
+  [role="tabpanel"][hidden] { display: block !important; }
+  figure, table, .avoid-break { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  a[href^="http"]:not([href*="doi.org"])::after { content: " (" attr(href) ")"; font-size: 0.85em; word-break: break-all; }
+  .shadow-sheet, .shadow-tray, .shadow-float { box-shadow: none; }
+  /* Tints that carry meaning (diff rows, zebra rows, the key-finding marker) print with "Background graphics" off. */
+  html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  /* Recharts draws at the width it measured on screen, and Chrome takes the print snapshot before it measures
+     again, so the chart was cut at the paper's edge. Its SVG has a viewBox: size it to the chart container with
+     container units (a percentage would resolve against Recharts' zero-size inner div) and let the height follow. */
+  [data-slot="chart"] { container-type: inline-size; }
+  .recharts-wrapper, .recharts-surface { width: 100cqw !important; height: auto !important; }
+  /* ascii-reveal hides content that has not scrolled into view yet; a printout must never wait on a scroll.
+     "html" outranks the library's own !important rules, which it injects later in <head>. */
+  html [data-ar-pending] { visibility: visible !important; }
+  html [data-ar-t] { -webkit-text-fill-color: currentColor !important; }
+  html [data-ar-m], html [data-ar-s], html [data-ar-f] { opacity: 1 !important; }
+  html .ar-overlay { display: none !important; }
+}

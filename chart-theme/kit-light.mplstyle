@@ -1,0 +1,64 @@
+# Matplotlib style, light. Same palette as palette.css.
+# Use: plt.style.use("chart-theme/kit-light.mplstyle") after registering the fonts (see kit.py).
+axes.prop_cycle: cycler('color', ['262626', '934a8b', '5f7d32'])
+
+figure.facecolor: ffffff
+axes.facecolor: ffffff
+savefig.facecolor: ffffff
+text.color: 171717
+axes.labelcolor: 525252
+axes.titlecolor: 171717
+xtick.color: 6b6b6b
+ytick.color: 6b6b6b
+xtick.labelcolor: 6b6b6b
+ytick.labelcolor: 6b6b6b
+axes.edgecolor: c4c4c4
+grid.color: ededed
+legend.labelcolor: 525252
+
+font.family: sans-serif
+font.sans-serif: Inter, DejaVu Sans
+font.size: 11
+axes.titlesize: 13
+axes.titleweight: bold
+axes.titlelocation: left
+axes.titlepad: 12
+axes.labelsize: 11
+xtick.labelsize: 10
+ytick.labelsize: 10
+legend.fontsize: 10
+
+# Recessive chrome: bottom axis only, solid hairline grid on y.
+axes.spines.top: False
+axes.spines.right: False
+axes.spines.left: False
+axes.linewidth: 0.8
+axes.grid: True
+axes.grid.axis: y
+grid.linewidth: 0.8
+grid.linestyle: -
+axes.axisbelow: True
+xtick.major.size: 0
+ytick.major.size: 0
+xtick.major.pad: 6
+ytick.major.pad: 6
+
+# Marks: 2 px lines (1.5 pt at 96 dpi), markers >= 8 px.
+lines.linewidth: 1.5
+lines.solid_capstyle: round
+lines.solid_joinstyle: round
+lines.markersize: 6
+patch.linewidth: 0
+
+legend.frameon: False
+legend.loc: upper left
+legend.handlelength: 1.4
+
+figure.figsize: 10, 5
+figure.dpi: 96
+savefig.dpi: 200
+savefig.bbox: tight
+savefig.pad_inches: 0.15
+svg.fonttype: path  # text drawn as outlines: an <img> SVG cannot load web fonts
+pdf.fonttype: 42
+svg.hashsalt: chart-theme  # stable ids, so re-running gives byte-identical SVGs

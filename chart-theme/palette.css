@@ -1,0 +1,25 @@
+/* Chart palette as CSS variables. The same values live in kit-light.mplstyle, kit-dark.mplstyle, kit.py
+   and site/src/index.css. Ink, then two muted hues; assign in this order, never cycle.
+   Past three series, fold into "Other" or use small multiples. */
+:root {
+  --series-1: #262626; /* ink */
+  --series-2: #934a8b; /* plum */
+  --series-3: #5f7d32; /* moss */
+  --chart-surface: #ffffff;
+  --chart-ink: #171717;
+  --chart-ink-2: #525252;
+  --chart-ink-3: #6b6b6b;
+  --chart-grid: #ededed;
+  --chart-axis: #c4c4c4;
+}
+:root[data-theme="dark"] {
+  --series-1: #e4e4e7;
+  --series-2: #b26fa9;
+  --series-3: #86a054;
+  --chart-surface: #18181b;
+  --chart-ink: #f4f4f5;
+  --chart-ink-2: #a1a1aa;
+  --chart-ink-3: #8f8f99;
+  --chart-grid: #27272a;
+  --chart-axis: #3f3f46;
+}

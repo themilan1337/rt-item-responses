@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relational Transformer on item-response tables</title>
+  <link rel="stylesheet" href="css/note.css">
+  <script>
+    // note.html?paper=letter prints on US Letter; the default is A4.
+    if (/[?&]paper=letter/.test(location.search)) document.documentElement.classList.add('letter');
+  </script>
+</head>
+<body>
+  <!-- Source of note.html. Every placeholder in double braces is filled from results/summary.json by scripts/build_note.py;
+       no number below is typed by hand. Edit this file, never note.html. -->
+  <header class="relative">
+    <div aria-hidden="true" class="absolute inset-y-0 left-0 w-[34mm] rounded-l-[3mm] bg-band"></div>
+    <div class="sheet relative pt-[5mm] pb-[3mm]">
+      <p class="pt-[2.2mm] pr-[4mm] text-right text-[8.5pt] font-medium text-ink-3">Experiment</p>
+      <div>
+        <h1 class="text-[20pt] leading-[1.05] font-bold tracking-[-0.03em]">Relational Transformer on item-response tables</h1>
+        <p class="mt-[2.5mm] max-w-[128mm] text-[10pt] leading-[1.42] text-ink-2"><mark class="bg-highlight px-[0.5pt] text-ink">{{result}}</mark> {{context}}</p>
+      </div>
+    </div>
+    <dl class="relative pb-[4mm] text-[8.5pt]">
+      <div class="sheet py-[0.45mm]"><dt class="pr-[4mm] text-right text-ink-3">Prepared by</dt><dd>Milan Gorislavets and Kamilya Mukh</dd></div>
+      <div class="sheet py-[0.45mm]"><dt class="pr-[4mm] text-right text-ink-3">Date</dt><dd>{{date}}</dd></div>
+      <div class="sheet py-[0.45mm]"><dt class="pr-[4mm] text-right text-ink-3">Data</dt><dd>Three tables from the Item Response Warehouse<a class="fn" href="#n1">1</a></dd></div>
+      <div class="sheet py-[0.45mm]"><dt class="pr-[4mm] text-right text-ink-3">Model</dt><dd>RT-J, zero-shot, checkpoint <span class="font-mono text-[7.5pt]">stanford-star/rt-j</span> at <span class="font-mono text-[7.5pt]">{{rev}}</span>, context {{ctx}} cells, CPU<a class="fn" href="#n2">2</a></dd></div>
+      <div class="sheet py-[0.45mm]"><dt class="pr-[4mm] text-right text-ink-3">Code</dt><dd><a href="https://github.com/themilan1337/rt-item-responses">github.com/themilan1337/rt-item-responses</a>; run <span class="font-mono text-[7.5pt]">scripts/run_all.sh</span></dd></div>
+    </dl>
+  </header>
+
+  <main class="body mt-[4mm] space-y-[3mm]">
+    <section class="sheet">
+      <h2 class="pt-[0.4mm] pr-[4mm] text-right text-[10pt] font-bold tracking-[-0.01em]">The question</h2>
+      <div>
+        <p class="text-ink-2">Can RT-J predict a person's held-out responses to test items, compared with simple baselines, and how does its accuracy change with the number of responses observed for that person?</p>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <h2 class="pt-[0.4mm] pr-[4mm] text-right text-[10pt] font-bold tracking-[-0.01em]">Setup</h2>
+      <div>
+        <p>{{calib}} of persons are calibration persons; for each other person {{held}} responses are held out and <span class="math" data-tex="k"><!--k--><!--/k--></span> of the rest are shown, the same held-out pairs at every <span class="math" data-tex="k"><!--k--><!--/k--></span>. All methods are scored on the same {{rows}} held-out responses per table ({{per}} from each of {{persons}} persons). Baselines: global rate, item and person means and their logit combination, and 1PL and 2PL IRT by MAP<a class="fn" href="#n3">3</a>. Intervals: 95% bootstrap over persons, paired across methods<a class="fn" href="#n4">4</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <table class="nums w-full text-[7.5pt] leading-[1.35] [&_td]:whitespace-nowrap">
+        <caption class="mb-[1.5mm] text-left text-[8.5pt] leading-[1.4] text-ink-2"><span class="font-semibold text-ink">Table 1.</span> Full history ({{pools}} observed responses), {{rows}} held-out responses per table. AUC and accuracy: higher is better; log loss: lower is better. Brackets: 95% bootstrap intervals. The global rate has AUC 0.500; its accuracy is the majority share ({{majority}}).</caption>
+        <thead>
+          <tr class="text-ink-3">
+            <th class="py-[0.8mm] pr-[3mm] pl-[2mm] text-left font-medium">Table</th>
+            <th class="py-[0.8mm] pr-[3mm] text-left font-medium">Method</th>
+            <th class="py-[0.8mm] text-right font-medium">AUC</th>
+            <th class="py-[0.8mm] text-right font-medium">Log loss</th>
+            <th class="py-[0.8mm] pr-[2mm] text-right font-medium">Accuracy</th>
+          </tr>
+        </thead>
+        {{table1}}
+      </table>
+      <p class="mt-[2mm] text-[8.5pt] leading-[1.4] text-ink-2">{{calibration}}</p>
+    </section>
+
+    <figure style="break-before: page">
+      <img src="figures/history_auc_light.svg" alt="Top row: AUC against observed responses per person for seven methods on three tables. Bottom row: RT-J minus 2PL in AUC with paired intervals." class="w-full">
+      <figcaption class="mt-[1.5mm] text-[8.5pt] leading-[1.4] text-ink-2"><span class="font-semibold text-ink">Figure 1.</span> Top: AUC on the same {{rows}} held-out responses per table by observed responses per person, <span class="math" data-tex="k"><!--k--><!--/k--></span>; bands are 95% bootstrap intervals. Bottom: RT-J minus 2PL; above zero, RT-J is better. {{rt_change}}</figcaption>
+    </figure>
+
+    <section class="sheet">
+      <h2 class="pt-[0.4mm] pr-[4mm] text-right text-[10pt] font-bold tracking-[-0.01em]">How held-out responses are hidden</h2>
+      <div>
+        <p>RT-J<a class="fn" href="#n2">2</a>, a pretrained Relational Transformer<a class="fn" href="#n5">5</a>, gets three tables: persons and items (keys only) and responses (person, item, synthetic time). Response values sit only in the task's training table; test rows carry a fixed placeholder label. Tests check that no held-out pair or response value reaches any folder; a method handed the held-out labels scores AUC above 0.99, so the checks can fail. {{leak}}</p>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <h2 class="pt-[0.4mm] pr-[4mm] text-right text-[10pt] font-bold tracking-[-0.01em]">What this does not show</h2>
+      <div>
+        <p>Context {{ctx}} cells on a CPU, a quarter of the paper's default context of 8,192 cells, with plain attention in fp32{{bf16}}. {{ablations}} RT-J ran on one split seed and a synthetic time order, and sees a sample of the training responses where the baselines see all.</p>
+      </div>
+    </section>
+
+
+    <section class="pt-[1mm]">
+      <ol class="nums columns-2 gap-x-[7mm] text-[6.8pt] leading-[1.38] text-ink-2 [&_li]:mb-[0.6mm] [&_li]:break-inside-avoid">
+        <li id="n1" class="grid grid-cols-[4mm_1fr]"><span class="text-ink-3">1.</span><span>Domingue, B. W., et al. (2025). An introduction to the Item Response Warehouse (IRW). <i>Behavior Research Methods</i>. <a href="https://doi.org/10.3758/s13428-025-02796-y">doi:10.3758/s13428-025-02796-y</a>. Tables: {{table_ids}}.</span></li>
+        <li id="n2" class="grid grid-cols-[4mm_1fr]"><span class="text-ink-3">2.</span><span>Ranjan, R., et al. (2026). RT-J: large-scale pretraining of relational transformers for context-efficient predictions. <a href="https://arxiv.org/abs/2610.17867">arXiv:2610.17867</a>. Code <a href="https://github.com/stanford-star/relational-transformer">github.com/stanford-star/relational-transformer</a> 1.11.0, weights <a href="https://huggingface.co/stanford-star/rt-j">huggingface.co/stanford-star/rt-j</a>.</span></li>
+        <li id="n3" class="grid grid-cols-[4mm_1fr]"><span class="text-ink-3">3.</span><span>Rasch, G. (1960). <i>Probabilistic models for some intelligence and attainment tests</i>. Birnbaum, A. (1968), in Lord and Novick, <i>Statistical theories of mental test scores</i>.</span></li>
+        <li id="n4" class="grid grid-cols-[4mm_1fr]"><span class="text-ink-3">4.</span><span>Efron, B., and Tibshirani, R. J. (1993). <i>An introduction to the bootstrap</i>. <a href="https://doi.org/10.1201/9780429246593">doi:10.1201/9780429246593</a></span></li>
+        <li id="n5" class="grid grid-cols-[4mm_1fr]"><span class="text-ink-3">5.</span><span>Ranjan, R., et al. (2026). Relational Transformer: toward zero-shot foundation models for relational data. ICLR 2026. <a href="https://doi.org/10.48550/arxiv.2510.06377">doi:10.48550/arxiv.2510.06377</a></span></li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
